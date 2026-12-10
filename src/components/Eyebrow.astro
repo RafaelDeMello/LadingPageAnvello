@@ -7,8 +7,10 @@ const { dark = false } = Astro.props;
 
 <p
   class:list={[
-    'font-label text-xs font-medium tracking-[.4em] uppercase',
-    dark ? 'text-[#7fb3a6]' : 'text-brand',
+    'flex items-center gap-2.5 text-xs font-bold tracking-[.34em] uppercase before:size-[7px] before:flex-none before:rounded-full before:content-[""]',
+    dark
+      ? 'text-accent-on-dark before:bg-accent-on-dark'
+      : 'text-accent-dark before:bg-accent',
   ]}
 >
   <slot />

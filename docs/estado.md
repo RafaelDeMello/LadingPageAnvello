@@ -1,20 +1,23 @@
-# Estado atual (2026-10-26)
+# Estado atual (2026-12-10)
 
 ## Objetivo do MVP
 Esta landing existe só para **validar o fluxo landing → login em `app.anvello.com.br` → acesso ao módulo de receitas**. Não é a versão final de marketing.
 
 ## Pronto
-Landing completa (hero, como funciona, cálculo de dose, plantão, planos em breve, FAQ, CTA, rodapé), header mobile com hambúrguer, `/privacidade`, `/termos` (rascunhos com `[A PREENCHER]`), `/404`, Dockerfile + nginx (porta **8080**, healthcheck `/healthz`, usuário não-root). Lint, check e build limpos; layout conferido em 375px, ~800px e 1440px.
+Landing com a **nova identidade** (vidro fosco, foto do consultório, destaque terracota): hero com notebook + celular, como funciona, cálculo de dose, plantão, planos em breve, FAQ, CTA, rodapé; header com hambúrguer no mobile; `/privacidade`, `/termos` (rascunhos com `[A PREENCHER]`), `/404`; Dockerfile + nginx (porta **8080**, healthcheck `/healthz`, não-root). Lint, check e build limpos. Conferido no navegador em 390px, 1100px, 1280px e 1440px, e dentro do container com a CSP real (sem erros no console).
 
 ## Necessário para o MVP
-- Subir a imagem no Dokploy e apontar `anvello.com.br` (chat de infra).
-- Confirmar que `https://app.anvello.com.br/entrar` existe e leva ao login e ao módulo de receitas (é o destino de todos os botões "Entrar" e "Começar").
-- Preencher `[A PREENCHER]` e revisar juridicamente Privacidade/Termos **antes de divulgar o site ao público** (para teste interno do fluxo, o rascunho basta).
+- Subir a imagem no Dokploy (chat de infra).
+- Confirmar que `https://app.anvello.com.br/entrar` leva ao login e que `/cadastro` abre o cadastro (fluxo com aprovação manual no app).
+- Preencher `[A PREENCHER]` e revisar juridicamente Privacidade/Termos **antes de divulgar o site ao público**.
+
+## Pendências
+- **Lighthouse** (meta > 95) ainda não medido; o vidro (`backdrop-filter`) e as manchas desfocadas são o ponto a observar em celulares fracos.
+- Foto do consultório: o dono confirmar que os termos da ferramenta de IA permitem uso comercial.
+- Cor de destaque: terracota `#C2571A` é a escolhida no mockup; alternativas em `docs/decisoes.md`.
 
 ## Adiado (fora do MVP)
-- Botão "Avisar quando houver novidade": segue desabilitado; definir onde guardar e-mails só quando houver necessidade (perguntar antes de coletar).
+- Botão "Avisar quando houver novidade": segue desabilitado; só coletar e-mails com decisão do dono.
 - E-mail de contato: nenhum exibido por ora.
-- Medição de acessos: nenhuma. Se quiser, propor solução sem cookie (ex.: Plausible/Umami self-host) e **perguntar**.
-- Lighthouse (meta > 95): medir com o site no ar.
-- Trocar `public/og.png` por arte final.
-- Planos e preços: seção "Planos em breve" até haver definição.
+- Medição de acessos: nenhuma (se quiser, solução sem cookie, e perguntar antes).
+- Planos e preços: "Planos em breve" até haver definição.

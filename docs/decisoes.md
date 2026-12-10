@@ -1,16 +1,31 @@
 # Decisões
 
-- **Estilo:** replica o protótipo do Claude Design (creme `#f7f3ee`, cantos arredondados, verde `#2f6f62`), não o "Clinical Swiss" do briefing. Rótulos em caixa alta (Jost, `.4em`) mantidos.
-- **Verde:** `#2f6f62` (do protótipo), hover `#3a8071`, escuro `#244d44`. Branco sobre `#2f6f62` ≈ 5.9:1 (AA).
-- **Fontes:** Barlow 400–800, Barlow Condensed 700 e Jost (subset latin), extraídas do protótipo e servidas de `/fonts`.
-- **Contraste:** `#8a8379` (do protótipo) só em mockups decorativos (`aria-hidden`); texto real usa `#6a645c`.
-- **Nome:** produto "ReceitasAI", marca "Anvello". Logo = "A" em SVG + "NVELLO".
+## Identidade visual (nova, 2026-12-10)
+Fonte: pacote "Landing ReceitasAI — nova identidade" (Claude Design). Mockup de referência em `docs/mockups/nova-identidade/` (fora da imagem Docker). Substitui o visual creme/Jost/Barlow Condensed do protótipo anterior.
+
+- **Look:** vidro fosco (`.glass`, `.pane`, `.nav-glass`, `.glass-dark` em `src/styles/global.css`), botões e barra em pílula, manchas de cor desfocadas atrás dos painéis (`Blob.astro`), foto do consultório no hero e no CTA final.
+- **Cores:** fundo `#EDF2EF`, texto `#1F2A26`/`#34463F`, verde da marca `#2F6B5A`, destaque (CTAs, números, pontos) **terracota `#C2571A`** (texto em `#9F4715`). Tokens em `@theme`. O arquivo de design oferece também `#B86E12` e `#8A3B5C`; trocar o destaque é editar `--color-accent*`.
+- **Contraste:** branco sobre `#C2571A` ≈ 4,5:1 (no limite do AA); texto de destaque usa `#9F4715`.
+- **Fontes:** só Barlow 300–700 (subset latin), de `/fonts`. Barlow Condensed, Jost e Barlow 800 foram removidas.
+- **Títulos:** primeira linha fina (300) e segunda em negrito (`Heading.astro`; o texto é montado em `light`/`bold`/`accent` em `site.ts`).
+- **Logo:** marca em "A" de traço (`M4 21 12 3l8 18`) + "NVELLO" + "ReceitasAI" (a partir de 1000px). Favicon com a mesma marca.
+- **Header:** pílula fixa (`position: fixed`) sobre o hero; mobile = hambúrguer à esquerda, logo ao centro e "Começar" à direita; 1000px+ = logo, links e botões.
+- **Hero:** notebook em destaque e celular menor ao lado. O palco tem tamanho de desenho fixo e `src/scripts/stage-fit.ts` reduz a escala para caber na coluna (a caixa tem proporção fixa via CSS, sem salto de layout). Abaixo de 1000px só o celular, grande. O palco é `inert` (decorativo, sem foco).
+- **Telas dos mockups:** sem Feed, Admin nem assistente de IA (recursos que não existem); nome fictício "Dra. Ana".
+- **Foto:** `public/imagens/consultorio.jpg` (1904×826, gerada por IA pelo dono; uso aprovado para o topo do site e a imagem de compartilhamento). Pendência do dono, registrada no app: conferir os termos da ferramenta para uso comercial.
+- **Imagem OG:** `public/og.jpg` (1200×630, ~59 KB), foto + título; fontes do sistema, trocar por arte final se quiser. (PNG ficou com 725 KB.)
+- **Safari < 18:** o build remove o prefixo `-webkit-backdrop-filter` das regras próprias; nesses navegadores o vidro fica translúcido sem desfoque. Aceito por ora.
+- **Mobile:** as seções usam `overflow-x: clip`; sem isso as manchas de cor criavam rolagem horizontal e o header fixo saía da tela.
+
+## Conteúdo e produto
+- **Nome:** produto "ReceitasAI", marca "Anvello".
 - **Planos:** sem valores nem trial. Bloco "Planos em breve" com botão desabilitado; sem e-mail de contato por ora.
-- **Cálculo de dose:** demo interativa 100% no navegador, com medicamento fictício ("Medicamento exemplo"). Sem rede, sem storage.
-- **Mockups:** sem a "sugestão da IA" do protótipo (recurso em breve) e sem contagem de usos.
-- **CSP estrita:** `inlineStylesheets: 'never'` e `assetsInlineLimit: 0` para não precisar de `unsafe-inline`.
+- **Cálculo de dose:** demo interativa 100% no navegador, com medicamento fictício ("Medicamento exemplo"). Sem rede, sem storage. Resultado inicial renderizado no servidor.
+- **Botões:** "Entrar" → `https://app.anvello.com.br/entrar`; "Começar" (header, hero e CTA final) → `https://app.anvello.com.br/cadastro`. O cadastro do app é aprovado manualmente, então o hero e o CTA final avisam: "Cadastro para médicos. O acesso é liberado após aprovação." (textos em `site.ts`).
+
+## Técnicas
+- **CSP estrita:** `inlineStylesheets: 'never'` e `assetsInlineLimit: 0`; nada de `style=""`, `<style>` ou script inline no HTML. Ajustes de estilo por script usam CSSOM (`el.style`), que a CSP permite.
 - **URLs:** `build.format: 'file'` (`/privacidade` → `privacidade.html`, resolvido no nginx com `try_files`).
-- **Imagem OG:** `public/og.png` (1200×630) gerada a partir de SVG; fontes do sistema, trocar por arte final quando houver.
 - **TypeScript 6** (o `astro check` ainda não suporta TS 7).
 - **Sitemap/robots:** estáticos em `public/`.
-- **Âncoras sem hash:** `src/scripts/anchors.ts` (externo, compatível com a CSP) intercepta links `/#secao` da própria página, rola com `scrollIntoView` (instantâneo com `prefers-reduced-motion`), move o foco para a seção e fecha o menu mobile. Sem `history.pushState`: o "voltar" sai do site. Vindo de outra página (ex.: `/privacidade`), o link navega normalmente e o hash aparece. Sem JS, os links funcionam como âncoras comuns.
+- **Âncoras sem hash:** `src/scripts/anchors.ts` (externo) intercepta links `/#secao` da própria página, rola com `scrollIntoView` (instantâneo com `prefers-reduced-motion`), move o foco para a seção e fecha o menu mobile. Sem `history.pushState`: o "voltar" sai do site. Vindo de outra página (ex.: `/privacidade`), o link navega normalmente e o hash aparece. Sem JS, os links funcionam como âncoras comuns.

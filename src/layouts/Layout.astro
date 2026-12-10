@@ -10,7 +10,7 @@ interface Props {
 const { title = meta.title, description = meta.description, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/(index)?(\.html)?$/, '').replace(/\/$/, '');
 const canonical = `${SITE_URL}${path}`;
-const ogImage = `${SITE_URL}/og.png`;
+const ogImage = `${SITE_URL}/og.jpg`;
 ---
 
 <!doctype html>
@@ -20,12 +20,12 @@ const ogImage = `${SITE_URL}/og.png`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f3ee" />
+    <meta name="theme-color" content="#edf2ef" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
@@ -41,7 +41,7 @@ const ogImage = `${SITE_URL}/og.png`;
   <body>
     <a
       href="#conteudo"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
       >Ir para o conteúdo</a
     >
     <slot />

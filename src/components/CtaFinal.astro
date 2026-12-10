@@ -1,19 +1,41 @@
 ---
 import Button from './Button.astro';
-import { cta, APP_URL } from '../content/site';
+import Heading from './Heading.astro';
+import { cta, APP_SIGNUP_URL } from '../content/site';
 ---
 
-<div class="px-[clamp(20px,5vw,64px)] pb-[clamp(56px,7vw,96px)]">
+<div class="px-[var(--gutter)] pb-[110px]">
   <section
-    class="cta-cut mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-8 rounded-[24px_24px_0_24px] bg-mint p-[clamp(40px,6vw,80px)]"
+    class="relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] border border-white/95 shadow-[0_24px_60px_rgb(47_107_90/0.14)]"
     aria-labelledby="cta-titulo"
   >
-    <h2
-      id="cta-titulo"
-      class="flex-[1_1_380px] text-[clamp(28px,3.6vw,46px)] leading-[1.15] font-bold text-brand-deep text-balance"
+    <img
+      src="/imagens/consultorio.jpg"
+      alt=""
+      width="1904"
+      height="826"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+      class="absolute inset-0 size-full object-cover object-[50%_70%]"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-[linear-gradient(90deg,rgb(240_246_243/0.92)_0%,rgb(246_232_222/0.8)_55%,rgb(236_200_178/0.6)_100%)] [-webkit-backdrop-filter:blur(4px)] backdrop-blur-sm"
     >
-      {cta.title}
-    </h2>
-    <Button href={APP_URL} size="lg">{cta.button}</Button>
+    </div>
+    <div aria-hidden="true" class="absolute top-0 left-14 h-1 w-[72px] rounded-b-full bg-accent"></div>
+    <div class="relative flex flex-wrap items-center justify-between gap-7 px-14 py-16 max-sm:px-6 max-sm:py-11">
+      <Heading
+        id="cta-titulo"
+        light={cta.title.light}
+        bold={cta.title.accent}
+        class="text-[clamp(30px,3.6vw,44px)] leading-[1.1] [&_b]:text-accent-dark"
+      />
+      <div class="flex flex-col items-start gap-2.5 sm:items-end">
+        <Button href={APP_SIGNUP_URL} size="xl">{cta.button}</Button>
+        <p class="text-sm font-medium text-ink">{cta.approval}</p>
+      </div>
+    </div>
   </section>
 </div>

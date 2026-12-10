@@ -1,21 +1,52 @@
 ---
 import Section from './Section.astro';
 import Eyebrow from './Eyebrow.astro';
+import Heading from './Heading.astro';
+import Blob from './Blob.astro';
 import { dose } from '../content/site';
+
 const d = dose.demo;
+
+// Resultado inicial renderizado no servidor (mesma conta do script) para não haver salto de layout.
+const MG_KG = 10;
+const MAX = 500;
+const CONC = 100; // mg por 5 mL
+const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+const kg = d.weightDefault;
+const bruta = kg * MG_KG;
+const mg = Math.min(bruta, MAX);
+const ml = (mg / CONC) * 5;
+const resultado = `${fmt(mg)} mg (${fmt(ml)} mL) a cada 6 horas`;
+const memoria =
+  `${fmt(kg)} kg × ${MG_KG} mg/kg = ${fmt(bruta)} mg` +
+  (bruta > MAX ? ` → limitado à dose máxima de ${MAX} mg. ` : ` (abaixo do máximo de ${MAX} mg). `) +
+  `${fmt(mg)} mg ÷ ${CONC} mg × 5 mL = ${fmt(ml)} mL.`;
 ---
 
-<Section id="dose" class="bg-sand" inner="flex flex-wrap items-center gap-16">
-  <div class="flex flex-[1_1_380px] flex-col gap-[18px]">
+<Section
+  id="dose"
+  class="bg-[linear-gradient(180deg,#edf2ef_0%,#e4eee8_100%)] py-24"
+  inner="flex flex-wrap items-center gap-14"
+>
+  <Fragment slot="blobs">
+    <Blob class="top-[60px] right-[8%] size-[460px] bg-mint blur-[100px]" />
+    <Blob class="right-[30%] bottom-10 size-[260px] bg-accent opacity-30 blur-[120px]" />
+    <Blob class="top-20 right-[12%] size-[300px] bg-accent-soft blur-[80px]" />
+  </Fragment>
+
+  <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-[18px]">
     <Eyebrow>{dose.eyebrow}</Eyebrow>
-    <h2 class="text-[clamp(30px,3.6vw,46px)] leading-[1.15] font-bold text-balance">{dose.title}</h2>
-    <p class="max-w-[52ch] text-lg leading-[1.7] text-muted text-pretty">{dose.text}</p>
-    <ul class="mt-2 flex flex-col gap-3">
+    <Heading
+      light={dose.title.light}
+      bold={dose.title.bold}
+      class="text-[clamp(34px,4vw,48px)] leading-[1.08]"
+    />
+    <p class="text-lg leading-[1.65] text-ink-2">{dose.text}</p>
+    <ul class="mt-1.5 flex flex-col gap-3">
       {
         dose.points.map((p) => (
-          <li class="flex items-start gap-3 text-base leading-[1.5]">
-            <span class="mt-[7px] size-2 flex-none rounded-full bg-brand" aria-hidden="true" />
-            <span>{p}</span>
+          <li class="flex items-center gap-3 text-base before:size-2 before:flex-none before:rounded-full before:bg-accent before:content-['']">
+            {p}
           </li>
         ))
       }
@@ -23,20 +54,19 @@ const d = dose.demo;
   </div>
 
   <div
-    class="flex flex-[1_1_380px] flex-col gap-5 rounded-[22px] bg-paper p-[clamp(22px,3vw,34px)] shadow-[0_1px_0_#e8e1d7]"
+    class="glass pane flex min-w-0 flex-[1_1_480px] flex-col gap-[18px] rounded-[32px] p-[34px] max-sm:p-6"
     data-dose-demo
-    data-max="500"
-    data-mgkg="10"
-    data-conc="100"
+    data-max={MAX}
+    data-mgkg={MG_KG}
+    data-conc={CONC}
   >
-    <div class="flex items-center justify-between gap-3">
-      <p class="font-label text-xs font-medium tracking-[.3em] text-brand uppercase">{d.label}</p>
-      <p class="text-sm font-medium text-muted">{d.drug}</p>
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <p class="text-xs font-semibold tracking-[.3em] text-brand uppercase">{d.label}</p>
+      <span class="rounded-full bg-accent/10 px-3 py-1 text-[13px] font-semibold text-accent-dark">{d.drug}</span>
     </div>
-    <p class="text-sm leading-[1.55] text-muted">{d.rule}</p>
-
+    <p class="text-sm leading-[1.6] text-ink-2">{d.rule}</p>
     <div class="flex flex-col gap-2">
-      <label for="peso" class="text-sm font-medium">{d.weightLabel}</label>
+      <label for="peso" class="text-[15px] font-semibold">{d.weightLabel}</label>
       <input
         id="peso"
         type="number"
@@ -46,18 +76,19 @@ const d = dose.demo;
         step="0.1"
         value={d.weightDefault}
         autocomplete="off"
-        class="w-40 rounded-xl border border-[#cfc7bb] bg-paper px-4 py-3 text-lg font-medium"
+        class="h-[54px] w-[180px] rounded-2xl border-[1.5px] border-accent/45 bg-white/90 px-[18px] text-lg text-ink shadow-[inset_0_1px_2px_rgb(31_42_38/0.06)]"
         data-peso
       />
     </div>
-
-    <div class="flex flex-col gap-3 rounded-2xl bg-mint p-5 text-brand-deep" aria-live="polite">
-      <p class="text-2xl leading-tight font-bold" data-resultado>—</p>
-      <p class="text-sm leading-[1.6]" data-memoria>
-        Informe o peso para ver a conta.
-      </p>
+    <div
+      class="flex flex-col gap-2 rounded-[22px] border border-white/90 bg-accent/10 px-6 py-[22px]"
+      role="status"
+      aria-live="polite"
+    >
+      <p class="text-[26px] leading-tight font-semibold text-accent-dark" data-resultado>{resultado}</p>
+      <p class="text-sm leading-[1.6] text-ink-2" data-memoria>{memoria}</p>
     </div>
-    <p class="text-[13px] leading-[1.5] text-muted">{d.privacy}</p>
+    <p class="text-[13px] text-ink-2">{d.privacy}</p>
   </div>
 </Section>
 

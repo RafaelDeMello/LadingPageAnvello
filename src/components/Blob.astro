@@ -1,0 +1,9 @@
+---
+// Mancha de cor desfocada que dá fundo ao vidro. Passe tamanho, posição, cor e blur por classe.
+interface Props {
+  class: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div aria-hidden="true" class:list={['pointer-events-none absolute rounded-full', className]}></div>

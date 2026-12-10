@@ -1,4 +1,5 @@
 ---
+// Seção de largura total. O slot "blobs" recebe manchas de cor posicionadas em relação à seção.
 interface Props {
   id?: string;
   class?: string;
@@ -7,8 +8,9 @@ interface Props {
 const { id, class: className = '', inner = '' } = Astro.props;
 ---
 
-<section id={id} class:list={['px-[clamp(20px,5vw,64px)] py-[clamp(56px,7vw,112px)]', className]}>
-  <div class:list={['mx-auto w-full max-w-[1320px]', inner]}>
+<section id={id} class:list={['relative overflow-x-clip px-[var(--gutter)]', className]}>
+  <slot name="blobs" />
+  <div class:list={['relative mx-auto w-full max-w-[1200px]', inner]}>
     <slot />
   </div>
 </section>

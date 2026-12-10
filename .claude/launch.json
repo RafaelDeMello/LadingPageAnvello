@@ -1,6 +1,32 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "preview", "runtimeExecutable": "pnpm", "runtimeArgs": ["exec", "astro", "preview", "--port", "4321"], "port": 4321 }
+    {
+      "name": "preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "exec",
+        "astro",
+        "preview",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "mockup",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-I",
+        "-m",
+        "http.server",
+        "4400",
+        "--bind",
+        "localhost",
+        "--directory",
+        "docs/mockups/nova-identidade"
+      ],
+      "port": 4400
+    }
   ]
 }

@@ -1,42 +1,37 @@
 ---
 interface Props {
   href?: string;
-  variant?: 'primary' | 'ghost';
-  size?: 'md' | 'lg';
-  disabled?: boolean;
+  variant?: 'accent' | 'glass' | 'disabled';
+  size?: 'md' | 'lg' | 'xl';
   class?: string;
 }
-const { href, variant = 'primary', size = 'md', disabled = false, class: className = '' } = Astro.props;
+const { href, variant = 'accent', size = 'md', class: className = '' } = Astro.props;
+
 const base =
-  'inline-flex items-center justify-center font-medium leading-tight transition-colors';
+  'inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition';
 const sizes = {
-  md: 'rounded-xl px-5 py-2.5 text-[15px] whitespace-nowrap',
-  lg: 'rounded-[14px] px-[30px] py-[17px] text-[17px]',
+  md: 'h-[46px] px-[22px] text-[15px] max-sm:px-[18px]',
+  lg: 'h-14 px-[30px] text-[17px]',
+  xl: 'h-[58px] px-[34px] text-[17px]',
 }[size];
 const variants = {
-  primary: 'bg-brand text-white hover:bg-brand-hover',
-  ghost: 'text-ink hover:bg-sand',
+  accent:
+    'border border-white/40 bg-accent text-white shadow-[0_10px_24px_var(--accent-shadow),inset_0_1px_0_rgb(255_255_255/0.3)] hover:brightness-110',
+  glass:
+    'border border-white/95 bg-white/55 font-semibold text-ink [-webkit-backdrop-filter:blur(8px)] backdrop-blur-sm hover:bg-white/80',
+  disabled:
+    'min-h-[52px] cursor-not-allowed border border-dashed border-accent/45 bg-white/50 px-[26px] py-3 text-center text-base font-semibold whitespace-normal text-ink-2',
 }[variant];
-const isLink = Boolean(href) && !disabled;
 ---
 
 {
-  isLink ? (
+  variant === 'disabled' ? (
+    <button type="button" disabled aria-disabled="true" class:list={[base, variants, className]}>
+      <slot />
+    </button>
+  ) : (
     <a href={href} class:list={[base, sizes, variants, className]}>
       <slot />
     </a>
-  ) : (
-    <button
-      type="button"
-      disabled={disabled}
-      class:list={[
-        base,
-        sizes,
-        disabled ? 'cursor-not-allowed bg-sand-dark text-muted' : variants,
-        className,
-      ]}
-    >
-      <slot />
-    </button>
   )
 }

@@ -1,4 +1,6 @@
 ---
+import { labels } from '../content/site';
+
 interface Props {
   dark?: boolean;
 }
@@ -7,7 +9,9 @@ const { dark = false } = Astro.props;
 
 <span
   class:list={[
-    'inline-flex flex-none items-center rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide',
-    dark ? 'border border-[#5d8a7e] text-[#bfe0d6]' : 'bg-sand text-muted ring-1 ring-line',
-  ]}>Em breve</span
+    'inline-flex flex-none items-center rounded-full px-[11px] py-[3px] text-xs font-bold',
+    dark
+      ? 'border border-accent-on-dark text-accent-on-dark'
+      : 'bg-accent/10 text-accent-dark',
+  ]}>{labels.soon}</span
 >

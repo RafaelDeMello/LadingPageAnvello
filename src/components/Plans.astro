@@ -3,23 +3,26 @@ import Section from './Section.astro';
 import Eyebrow from './Eyebrow.astro';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
-import { plans } from '../content/site';
+import Blob from './Blob.astro';
+import { plans, PRODUCT } from '../content/site';
 ---
 
-<Section id="planos" class="bg-sand" inner="flex flex-col gap-12">
-  <div class="flex max-w-[640px] flex-col gap-3.5">
+<Section id="planos" class="pt-[110px] pb-[72px]" inner="flex flex-col gap-8">
+  <Fragment slot="blobs">
+    <Blob class="top-[60px] left-[20%] size-[480px] bg-accent-soft blur-[100px]" />
+    <Blob class="top-[220px] left-[34%] h-[220px] w-[300px] bg-mint-2 blur-[80px]" />
+  </Fragment>
+  <div class="flex flex-col gap-3.5">
     <Eyebrow>{plans.eyebrow}</Eyebrow>
-    <h2 class="text-[clamp(30px,3.6vw,46px)] leading-[1.15] font-bold text-balance">{plans.title}</h2>
+    <h2 class="text-[clamp(34px,4vw,48px)] leading-[1.08] font-semibold tracking-[-.015em]">{plans.title}</h2>
   </div>
-  <div class="flex max-w-[640px] flex-col gap-5 rounded-[22px] bg-mint px-[30px] py-9">
+  <div class="glass glass-accent pane flex max-w-[640px] flex-col gap-[18px] rounded-[30px] border-t-4 border-t-accent p-8">
     <div class="flex items-center gap-3">
-      <p class="text-[22px] font-bold text-brand-deep">ReceitasAI</p>
+      <h3 class="text-2xl font-semibold text-accent-dark">{PRODUCT}</h3>
       <Badge />
     </div>
-    <p class="text-base leading-[1.65] text-[#3d6b5f] text-pretty">{plans.text}</p>
-    <div class="flex flex-wrap items-center gap-4">
-      <Button disabled size="lg">{plans.button} · em breve</Button>
-    </div>
-    <p class="text-[13px] text-[#3d6b5f]">{plans.note}</p>
+    <p class="text-base leading-[1.6] text-ink-2">{plans.text}</p>
+    <Button variant="disabled" class="self-start">{plans.button} · em breve</Button>
+    <p class="text-[13px] text-ink-2">{plans.note}</p>
   </div>
 </Section>

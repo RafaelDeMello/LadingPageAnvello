@@ -1,23 +1,38 @@
 ---
 import Section from './Section.astro';
 import Eyebrow from './Eyebrow.astro';
+import Heading from './Heading.astro';
+import Blob from './Blob.astro';
 import { steps } from '../content/site';
 ---
 
-<Section id="como" inner="flex flex-col gap-14">
-  <div class="flex max-w-[640px] flex-col gap-3.5">
+<Section id="como" class="pt-[72px] pb-24" inner="flex flex-col gap-11">
+  <Fragment slot="blobs">
+    <Blob class="top-10 -left-40 size-[520px] bg-mint blur-[100px]" />
+    <Blob class="top-40 right-[6%] size-[380px] bg-accent-soft blur-[110px]" />
+    <Blob class="top-[300px] left-[14%] h-[300px] w-[420px] bg-accent-soft opacity-90 blur-[80px]" />
+    <Blob class="top-[370px] right-[12%] h-[300px] w-[380px] bg-mint-2 blur-[80px]" />
+  </Fragment>
+  <div class="flex flex-col gap-3.5">
     <Eyebrow>{steps.eyebrow}</Eyebrow>
-    <h2 class="text-[clamp(30px,3.6vw,46px)] leading-[1.15] font-bold text-balance">{steps.title}</h2>
+    <Heading
+      light={steps.title.light}
+      bold={steps.title.bold}
+      class="text-[clamp(34px,4vw,48px)] leading-[1.08]"
+    />
   </div>
-  <ol class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
+  <ol class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5">
     {
       steps.items.map((s) => (
-        <li class="flex flex-col gap-3.5 rounded-[20px] bg-paper px-8 py-9">
-          <span class="font-condensed text-5xl leading-none font-bold text-brand" aria-hidden="true">
+        <li class="glass glass-accent pane flex flex-col gap-3.5 rounded-[30px] border-t-4 border-t-accent p-8">
+          <span
+            class="flex items-center gap-3.5 text-[44px] leading-none font-semibold text-accent-dark after:h-[3px] after:w-7 after:rounded-full after:bg-accent after:content-['']"
+            aria-hidden="true"
+          >
             {s.n}
           </span>
-          <h3 class="text-[22px] font-bold">{s.title}</h3>
-          <p class="text-base leading-[1.65] text-muted text-pretty">{s.text}</p>
+          <h3 class="text-[22px] font-semibold">{s.title}</h3>
+          <p class="text-base leading-[1.6] text-ink-2">{s.text}</p>
         </li>
       ))
     }

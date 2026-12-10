@@ -12,7 +12,7 @@ Astro (estático) + Tailwind v4 · pnpm · Node 22 · nginx (não-root, porta **
 ## Regras
 - **Todo texto** fica em `src/content/site.ts`. Componentes só renderizam.
 - Sem preços, sem "7 dias grátis". O que não existe aparece com selo "Em breve" (`Badge`).
-- Entrar/Começar → `https://app.anvello.com.br/entrar` (`APP_URL`).
+- Entrar → `https://app.anvello.com.br/entrar` (`APP_URL`); Começar → `https://app.anvello.com.br/cadastro` (`APP_SIGNUP_URL`), sempre com o aviso de que o acesso é liberado após aprovação.
 - Privacidade: sem analytics, sem cookies, sem coleta de dados, sem CDN externa (fontes em `public/fonts`).
   Perguntar antes de coletar qualquer dado ou medir acessos.
 - CSP estrita (`script-src 'self'; style-src 'self'`): **não usar `style=""`, `<style>` ou scripts inline**; use classes Tailwind.
@@ -20,4 +20,7 @@ Astro (estático) + Tailwind v4 · pnpm · Node 22 · nginx (não-root, porta **
 - Não criar `.github/` (deploy é do chat de infra / Dokploy).
 - Não commitar sem pedido; entregar mensagem em Conventional Commits.
 
-Decisões e estado: `docs/decisoes.md`, `docs/estado.md`. Referência visual: `docs/referencia/landing/`.
+## Visual
+Identidade atual: vidro fosco + destaque terracota (tokens em `src/styles/global.css`, `@theme`). Só Barlow. Efeitos de vidro via `.glass`/`.pane`/`.glass-dark`; manchas de cor via `Blob`. Mudanças de estilo por script só via CSSOM (`el.style`).
+
+Decisões e estado: `docs/decisoes.md`, `docs/estado.md`. Referências visuais: `docs/mockups/nova-identidade/` (atual) e `docs/referencia/landing/` (anterior, histórico).

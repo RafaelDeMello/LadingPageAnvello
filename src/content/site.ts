@@ -1,6 +1,7 @@
 // Todo o texto da landing fica aqui. Edite sem mexer nos componentes.
 
 export const APP_URL = 'https://app.anvello.com.br/entrar';
+export const APP_SIGNUP_URL = 'https://app.anvello.com.br/cadastro';
 export const SITE_URL = 'https://anvello.com.br';
 export const PRODUCT = 'ReceitasAI';
 
@@ -23,17 +24,19 @@ export const nav = [
 
 export const hero = {
   eyebrow: 'Modelos de receita para médicos',
-  title: 'Menos digitação. Mais tempo para quem está na sua frente.',
+  // O título é montado em três pedaços: fino, negrito e negrito em destaque.
+  title: { light: 'Menos digitação.', bold: 'Mais tempo para quem está', accent: 'na sua frente.' },
   text: 'Guarde seus modelos por quadro clínico, calcule a dose pelo peso e copie para o prontuário do hospital em um clique. Funciona em qualquer sistema, porque é só copiar e colar.',
   primary: 'Começar',
   secondary: 'Ver como funciona',
   note: 'Sem integração com o hospital e sem instalar nada.',
+  approval: 'Cadastro para médicos. O acesso é liberado após aprovação.',
   mockupNote: 'Layout ilustrativo. Interface final em definição.',
 };
 
 export const steps = {
   eyebrow: 'Como funciona',
-  title: 'Você escreve uma vez. Reusa em todo plantão.',
+  title: { light: 'Você escreve uma vez.', bold: 'Reusa em todo plantão.' },
   items: [
     {
       n: '01',
@@ -55,7 +58,7 @@ export const steps = {
 
 export const dose = {
   eyebrow: 'Cálculo de dose por peso',
-  title: 'Informe só o peso. A dose sai calculada.',
+  title: { light: 'Informe só o peso.', bold: 'A dose sai calculada.' },
   text: 'Cadastre uma vez as suas regras de cálculo (por exemplo, mg por kg, dose máxima e intervalo) e reutilize em qualquer modelo. Na hora de usar, você informa apenas o peso do paciente: as doses aparecem calculadas, com a memória de cálculo à vista para você conferir.',
   points: [
     'Regras de cálculo reutilizáveis, definidas por você.',
@@ -74,7 +77,7 @@ export const dose = {
 
 export const care = {
   eyebrow: 'Feito para o plantão',
-  title: 'Calmo quando o dia não está.',
+  title: { light: 'Calmo quando', bold: 'o dia não está.' },
   text: 'Telas tranquilas, poucos botões e nada que pisque. Você decide o que entra na receita.',
   items: [
     {
@@ -140,8 +143,15 @@ export const faq = {
 };
 
 export const cta = {
-  title: 'Seu próximo modelo leva dois minutos.',
+  title: { light: 'Seu próximo modelo', accent: 'leva dois minutos.' },
   button: 'Começar',
+  approval: 'Cadastro para médicos. O acesso é liberado após aprovação.',
+};
+
+export const labels = {
+  enter: 'Entrar',
+  menu: 'Menu',
+  soon: 'Em breve',
 };
 
 export const footer = {

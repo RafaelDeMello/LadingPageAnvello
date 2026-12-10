@@ -1,0 +1,19 @@
+---
+// Título de seção no estilo da identidade: primeira linha fina, segunda em negrito.
+interface Props {
+  light?: string;
+  bold: string;
+  accent?: string;
+  as?: 'h1' | 'h2';
+  id?: string;
+  class?: string;
+}
+const { light, bold, accent, as: Tag = 'h2', id, class: className = '' } = Astro.props;
+---
+
+<Tag
+  id={id}
+  class:list={['font-light tracking-[-.015em] text-balance', className]}
+>
+  {light && <>{light}<br /></>}<b class="font-semibold">{bold}{accent && <> <em class="text-accent-dark not-italic">{accent}</em></>}</b>
+</Tag>

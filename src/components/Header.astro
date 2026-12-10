@@ -1,17 +1,17 @@
 ---
 import Logo from './Logo.astro';
 import Button from './Button.astro';
-import { nav, APP_URL, PRODUCT, hero } from '../content/site';
+import { nav, APP_URL, APP_SIGNUP_URL, PRODUCT, hero, labels } from '../content/site';
 ---
 
-<!-- Mobile: hambúrguer | logo (centro) | Começar. Desktop (lg): logo | links + botões. -->
+<!-- Mobile: hambúrguer | logo (centro) | Começar. Desktop (1000px+): logo | links | Começar. -->
 <header
-  class="glass sticky top-3.5 z-10 mx-[clamp(12px,3vw,40px)] mt-3.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 rounded-[20px] border border-white/70 px-[clamp(12px,3vw,36px)] py-3 lg:flex lg:justify-between lg:gap-x-6 lg:py-3.5"
+  class="nav-glass fixed inset-x-[var(--gutter)] top-3 z-30 mx-auto grid max-w-[1280px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 rounded-full px-2.5 py-2 min-[1000px]:grid-cols-[auto_1fr_auto] min-[1000px]:py-2.5 min-[1000px]:pr-2.5 min-[1000px]:pl-[26px]"
 >
-  <details class="group justify-self-start lg:hidden" data-menu>
+  <details class="group relative justify-self-start min-[1000px]:hidden" data-menu>
     <summary
-      class="flex size-11 cursor-pointer list-none items-center justify-center rounded-xl text-ink marker:hidden hover:bg-sand"
-      aria-label="Menu"
+      class="flex size-[46px] cursor-pointer list-none items-center justify-center rounded-full text-ink marker:hidden hover:bg-white/70"
+      aria-label={labels.menu}
     >
       <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path class="group-open:hidden" d="M4 7h16M4 12h16M4 17h16"></path>
@@ -19,45 +19,52 @@ import { nav, APP_URL, PRODUCT, hero } from '../content/site';
       </svg>
     </summary>
     <nav
-      aria-label="Menu"
-      class="absolute top-full left-0 mt-2 w-56 rounded-2xl border border-line bg-paper p-2 shadow-lg"
+      aria-label={labels.menu}
+      class="absolute top-[calc(100%+10px)] left-0 w-[230px] rounded-3xl border border-white bg-white/95 p-2 shadow-[0_18px_40px_rgb(47_107_90/0.18)]"
     >
       <ul class="flex flex-col">
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} class="block rounded-xl px-4 py-3 text-ink hover:bg-sand">
+              <a href={item.href} class="block rounded-2xl px-4 py-3 text-base text-ink hover:bg-accent/10">
                 {item.label}
               </a>
             </li>
           ))
         }
+        <li>
+          <a href={APP_URL} class="block rounded-2xl px-4 py-3 text-base font-semibold text-ink hover:bg-accent/10">
+            {labels.enter}
+          </a>
+        </li>
       </ul>
     </nav>
   </details>
 
-  <a href="/" class="justify-self-center rounded-lg" aria-label={`Anvello ${PRODUCT}, página inicial`}>
-    <Logo product={PRODUCT} />
+  <a href="/" class="justify-self-center rounded-lg min-[1000px]:justify-self-start" aria-label={`Anvello ${PRODUCT}, página inicial`}>
+    <Logo product />
   </a>
 
-  <nav
-    aria-label="Principal"
-    class="flex items-center justify-end gap-x-[clamp(16px,2.6vw,32px)] text-[15px]"
-  >
-    <ul class="hidden items-center gap-x-[clamp(16px,2.4vw,30px)] lg:flex">
+  <nav aria-label="Principal" class="hidden items-center justify-end min-[1000px]:flex">
+    <ul class="flex items-center">
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} class="text-muted hover:text-ink">
+            <a href={item.href} class="rounded-full px-3.5 py-2.5 text-[15px] text-ink-2 hover:bg-white/70 hover:text-ink">
               {item.label}
             </a>
           </li>
         ))
       }
+      <li>
+        <a href={APP_URL} class="rounded-full px-4 py-2.5 text-[15px] font-semibold text-ink hover:bg-white/70">
+          {labels.enter}
+        </a>
+      </li>
     </ul>
-    <div class="flex items-center gap-2.5">
-      <Button href={APP_URL} variant="ghost" class="max-sm:hidden">Entrar</Button>
-      <Button href={APP_URL} class="max-sm:px-4">{hero.primary}</Button>
-    </div>
   </nav>
+
+  <div class="flex justify-self-end">
+    <Button href={APP_SIGNUP_URL}>{hero.primary}</Button>
+  </div>
 </header>
