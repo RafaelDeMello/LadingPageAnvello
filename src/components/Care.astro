@@ -2,7 +2,6 @@
 import Section from './Section.astro';
 import Eyebrow from './Eyebrow.astro';
 import Heading from './Heading.astro';
-import Badge from './Badge.astro';
 import Blob from './Blob.astro';
 import { care } from '../content/site';
 ---
@@ -38,7 +37,6 @@ import { care } from '../content/site';
         >
           <div class="flex items-start justify-between gap-3">
             <h3 class="text-[19px] font-semibold text-white">{i.title}</h3>
-            {i.soon && <Badge dark />}
           </div>
           <p class:list={['text-[15px] leading-[1.6]', i.highlight ? 'text-white' : 'text-[#b9bec2]']}>
             {i.text}

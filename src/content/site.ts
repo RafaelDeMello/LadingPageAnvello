@@ -4,22 +4,25 @@ export const APP_URL = 'https://app.anvello.com.br/entrar';
 export const APP_SIGNUP_URL = 'https://app.anvello.com.br/cadastro';
 export const SITE_URL = 'https://anvello.com.br';
 export const PRODUCT = 'ReceitasAI';
+/** Contato público: DDI 55 + DDD 55 + número. */
+export const WHATSAPP_URL = 'https://wa.me/5555996471089';
 
 export const meta = {
   title: 'ReceitasAI — modelos de receita para médicos | Anvello',
   description:
-    'Crie seus modelos de receita, encontre pelo quadro clínico, calcule a dose pelo peso e copie o texto pronto para o sistema do hospital. Nenhum dado de paciente é armazenado.',
+    'Guarde seus modelos de receita, encontre pelo quadro clínico, calcule a dose e copie o texto pronto para o prontuário. Nenhum dado de paciente é salvo.',
 };
 
 export const disclaimer =
-  'O ReceitasAI é uma ferramenta de organização de texto. A prescrição e a decisão clínica são responsabilidade do médico.';
+  'O ReceitasAI é uma ferramenta de organização de texto. A prescrição e a decisão clínica são sempre responsabilidade do médico.';
 
 export const nav = [
   { label: 'Como funciona', href: '/#como' },
   { label: 'Cálculo de dose', href: '/#dose' },
-  { label: 'Recursos', href: '/#cuidado' },
+  { label: 'Recursos', href: '/#modelos' },
   { label: 'Planos', href: '/#planos' },
   { label: 'Dúvidas', href: '/#faq' },
+  { label: 'Contato', href: '/#contato' },
 ];
 
 export const hero = {
@@ -27,10 +30,12 @@ export const hero = {
   // O título é montado em três pedaços: fino, negrito e negrito em destaque.
   title: { light: 'Menos digitação.', bold: 'Mais tempo para quem está', accent: 'na sua frente.' },
   text: 'Guarde seus modelos por quadro clínico, calcule a dose pelo peso e copie para o prontuário do hospital em um clique. Funciona em qualquer sistema, porque é só copiar e colar.',
+  /** Botão curto do header; o do hero e o do fim anunciam o teste. */
   primary: 'Começar',
+  primaryLong: 'Começar — teste de 15 dias',
   secondary: 'Ver como funciona',
   note: 'Sem integração com o hospital e sem instalar nada.',
-  approval: 'Cadastro para médicos. O acesso é liberado após aprovação.',
+  approval: 'Cadastro para médicos. O acesso é liberado após aprovação da equipe.',
   mockupNote: 'Layout ilustrativo. Interface final em definição.',
 };
 
@@ -40,30 +45,55 @@ export const steps = {
   items: [
     {
       n: '01',
-      title: 'Crie o modelo',
-      text: 'Medicamentos, posologia e orientações do jeito que você prescreve, organizados por quadro clínico.',
+      title: 'Crie o modelo — ou use um pronto',
+      text: 'Medicamentos, posologia e orientações do jeito que você prescreve, organizados por quadro clínico. Ou adicione um modelo pronto, preparado pela equipe, à sua biblioteca.',
     },
     {
       n: '02',
-      title: 'Encontre pelo sintoma',
-      text: 'Chegou um quadro que você já tratou? Busque e o modelo certo abre na hora.',
+      title: 'Encontre pelo quadro clínico',
+      text: 'Chegou um quadro que você já tratou? Busque pelo sintoma, pelo medicamento ou por parte da palavra — o modelo certo abre na hora.',
     },
     {
       n: '03',
-      title: 'Copie e cole',
-      text: 'Um clique copia o texto pronto. Cole no sistema do hospital, ajuste o que for do paciente e siga.',
+      title: 'Calcule e copie',
+      text: 'Informe o peso ou a idade. A dose sai calculada, com a posologia pronta no texto. Um clique copia. Cole no sistema do hospital, ajuste o que for do paciente e siga.',
     },
   ],
 };
 
+export const library = {
+  eyebrow: 'Modelos de receita',
+  title: { light: 'Sua biblioteca,', bold: 'do seu jeito.' },
+  models: {
+    title: 'Seus modelos',
+    points: [
+      'Criar, editar e excluir modelos, em modo rápido (só o texto) ou avançado.',
+      'Organizar por perfil (adulto, pediátrico ou outro) e por palavras-chave.',
+      'Inserir cálculos dentro do texto da receita.',
+      'Ver os mais usados e os usados há pouco.',
+      'Copiar a receita pronta em um clique.',
+    ],
+    note: 'Seus modelos acompanham você, não a instituição.',
+  },
+  ready: {
+    title: 'Prontos',
+    lead: 'Para começar sem montar do zero.',
+    text: 'Modelos e cálculos prontos, preparados pela equipe, para você adicionar aos seus.',
+    note: 'Adulto e pediatria, prontos para usar e adaptar ao seu jeito de prescrever.',
+  },
+};
+
 export const dose = {
-  eyebrow: 'Cálculo de dose por peso',
+  eyebrow: 'Cálculo de dose',
   title: { light: 'Informe só o peso.', bold: 'A dose sai calculada.' },
-  text: 'Cadastre uma vez as suas regras de cálculo (por exemplo, mg por kg, dose máxima e intervalo) e reutilize em qualquer modelo. Na hora de usar, você informa apenas o peso do paciente: as doses aparecem calculadas, com a memória de cálculo à vista para você conferir.',
+  text: 'Cadastre uma vez as suas regras de cálculo e reutilize em qualquer modelo. Na hora de usar, você informa o peso ou a idade: a dose aparece calculada, com a memória de cálculo à vista para você conferir.',
   points: [
-    'Regras de cálculo reutilizáveis, definidas por você.',
-    'Memória de cálculo sempre visível, conta por conta.',
-    'O peso é usado só no seu navegador. Nenhum dado de paciente é armazenado.',
+    'Dose fixa, mg/kg por dose, mg/kg por dia, gotas por kg, por idade e combinado (um produto com dois componentes).',
+    'Dose máxima e mínima, arredondamento e apresentação: comprimido com frações, mL ou gotas.',
+    'Posologia pronta no texto, como “Tomar 1 cp de 8/8h por 5 dias”.',
+    'Aviso quando o peso ou a idade ficam fora da faixa.',
+    'Simulador para testar o cálculo antes de usar, e aviso de quais modelos uma mudança afeta.',
+    'Memória de cálculo sempre visível, conta por conta, para você conferir.',
   ],
   demo: {
     label: 'Exemplo ilustrativo',
@@ -72,6 +102,28 @@ export const dose = {
     weightLabel: 'Peso do paciente (kg)',
     weightDefault: 18,
     privacy: 'Valores fictícios, só para demonstração. O peso não sai deste navegador.',
+  },
+};
+
+export const community = {
+  eyebrow: 'Feed e busca',
+  title: { light: 'Aprenda com colegas.', bold: 'Ache em segundos.' },
+  feed: {
+    title: 'Feed: o que outros médicos estão usando',
+    points: [
+      'Ver receitas e cálculos publicados por outros médicos.',
+      'Publicar os seus, curtir, favoritar e filtrar.',
+      'Adicionar à sua biblioteca ou abrir e copiar com o peso.',
+    ],
+    note: 'O Feed é de modelos genéricos, nunca de pacientes.',
+  },
+  search: {
+    title: 'Busca, mesmo com a fila na porta',
+    points: [
+      'A busca no Início procura em modelos, cálculos, texto das receitas e Feed.',
+      'Aceita parte da palavra.',
+      'Atalhos de teclado para buscar e copiar.',
+    ],
   },
 };
 
@@ -86,25 +138,44 @@ export const care = {
       highlight: true,
     },
     {
-      title: 'Nenhum dado de paciente',
-      text: 'Modelos são textos genéricos. Nome, idade e outros dados ficam só no sistema do hospital.',
-    },
-    {
-      title: 'Um segundo olhar da IA',
-      text: 'Apontar dose fora da faixa ou orientação ausente, sem interromper.',
-      soon: true,
-    },
-    {
       title: 'Um login, vários hospitais',
       text: 'Seus modelos acompanham você, não a instituição.',
-      soon: true,
+      highlight: false,
     },
     {
-      title: 'Exporte tudo quando quiser',
-      text: 'Seus modelos são seus, e saem com você.',
-      soon: true,
+      title: 'No computador e no celular',
+      text: 'Use no plantão, na tela que estiver à mão.',
+      highlight: false,
+    },
+    {
+      title: 'Copie e cole no seu prontuário',
+      text: 'Um clique copia a receita pronta. É só colar e seguir o atendimento.',
+      highlight: false,
     },
   ],
+};
+
+export const account = {
+  eyebrow: 'Privacidade e conta',
+  title: { light: 'Seus dados ficam seus.', bold: 'O do paciente, fora.' },
+  privacy: {
+    title: 'Privacidade e segurança',
+    points: [
+      'Nenhum dado de paciente é salvo. Peso e idade são usados só na tela, na hora do cálculo.',
+      'A sessão expira após 2 horas sem uso e ao fechar o navegador.',
+      'Modelos são textos genéricos por quadro clínico. Nome, idade e outros dados do paciente ficam só no sistema do hospital.',
+    ],
+  },
+  trial: {
+    title: 'Conta e teste',
+    points: [
+      'Cadastro com aprovação da equipe, com tela de acompanhamento e botão para acelerar pelo WhatsApp.',
+      'Teste de 15 dias, que começa quando você clica em começar.',
+      'Perfil com foto, nome, celular e troca de senha.',
+      'Situação do plano e botão para atualizar o plano pelo WhatsApp.',
+      'Novidades do sistema e Termos de Uso.',
+    ],
+  },
 };
 
 export const plans = {
@@ -121,7 +192,7 @@ export const faq = {
   items: [
     {
       q: 'Preciso integrar com o sistema do hospital?',
-      a: 'Não. O ReceitasAI funciona por copiar e colar, então roda ao lado de qualquer prontuário, sem integração, instalação ou aval da TI.',
+      a: 'Não. O ReceitasAI funciona por copiar e colar, então roda ao lado de qualquer prontuário, sem integração, instalação ou aval da TI. O app termina no “copiar”.',
     },
     {
       q: 'Os modelos guardam dados de pacientes?',
@@ -133,18 +204,30 @@ export const faq = {
     },
     {
       q: 'A IA prescreve por mim?',
-      a: 'Não. A prescrição e a decisão clínica são sempre suas. O segundo olhar da IA, que apontará pontos de atenção nos seus modelos, ainda está em desenvolvimento (em breve).',
+      a: 'Não. A prescrição e a decisão clínica são sempre suas. Um segundo olhar da IA está em desenvolvimento, mas não faz parte do app hoje.',
     },
     {
       q: 'Quanto custa?',
-      a: 'Os planos ainda estão em definição e serão anunciados aqui quando estiverem prontos.',
+      a: 'O teste é de 15 dias. Os planos ainda estão em definição e serão anunciados aqui quando estiverem prontos. Para atualizar o plano, você fala com a equipe pelo WhatsApp.',
+    },
+    {
+      q: 'Esqueci minha senha, como recupero?',
+      a: 'Hoje a equipe redefine a senha para você. Fale com a gente pelo WhatsApp, na seção “Entre em contato”.',
     },
   ],
 };
 
+export const contact = {
+  eyebrow: 'Contato',
+  title: { light: 'Ficou com alguma dúvida?', bold: 'Entre em contato.' },
+  text: 'Cadastro, senha ou planos: fale com a gente pelo WhatsApp.',
+  button: 'Chamar no WhatsApp',
+  number: '(55) 99647-1089',
+};
+
 export const cta = {
   title: { light: 'Seu próximo modelo', accent: 'leva dois minutos.' },
-  button: 'Começar',
+  button: 'Começar — teste de 15 dias',
   approval: 'Cadastro para médicos. O acesso é liberado após aprovação.',
 };
 
@@ -152,10 +235,12 @@ export const labels = {
   enter: 'Entrar',
   menu: 'Menu',
   soon: 'Em breve',
+  newTab: '(abre em nova aba)',
 };
 
 export const footer = {
   copyright: '© 2026 Anvello',
   privacy: 'Privacidade',
   terms: 'Termos',
+  contact: 'Contato',
 };

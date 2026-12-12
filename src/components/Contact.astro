@@ -1,0 +1,32 @@
+---
+import Section from './Section.astro';
+import Eyebrow from './Eyebrow.astro';
+import Heading from './Heading.astro';
+import Button from './Button.astro';
+import Blob from './Blob.astro';
+import { contact, labels, WHATSAPP_URL } from '../content/site';
+---
+
+<Section id="contato" class="pb-24">
+  <Fragment slot="blobs">
+    <Blob class="-top-6 left-[30%] size-[340px] bg-mint-2 blur-[100px]" />
+  </Fragment>
+  <div class="glass pane flex flex-wrap items-center justify-between gap-8 rounded-[36px] p-[clamp(24px,4vw,56px)]">
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5">
+      <Eyebrow>{contact.eyebrow}</Eyebrow>
+      <Heading
+        light={contact.title.light}
+        bold={contact.title.bold}
+        class="text-[clamp(28px,3.4vw,40px)] leading-[1.12]"
+      />
+      <p class="text-lg leading-[1.6] text-ink-2">{contact.text}</p>
+    </div>
+    <div class="flex flex-col items-start gap-2.5 sm:items-end">
+      <Button href={WHATSAPP_URL} size="lg" external>
+        {contact.button}
+        <span class="sr-only">{labels.newTab}</span>
+      </Button>
+      <p class="text-[15px] font-semibold text-ink">{contact.number}</p>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,28 @@
+---
+import Section from './Section.astro';
+import Eyebrow from './Eyebrow.astro';
+import Heading from './Heading.astro';
+import ListPanel from './ListPanel.astro';
+import Blob from './Blob.astro';
+import { account } from '../content/site';
+const { privacy, trial } = account;
+---
+
+<Section id="conta" class="pt-24 pb-6" inner="flex flex-col gap-11">
+  <Fragment slot="blobs">
+    <Blob class="top-40 left-[20%] size-[420px] bg-mint-2 blur-[100px]" />
+    <Blob class="top-52 right-[8%] size-[340px] bg-accent-soft blur-[100px]" />
+  </Fragment>
+  <div class="flex flex-col gap-3.5">
+    <Eyebrow>{account.eyebrow}</Eyebrow>
+    <Heading
+      light={account.title.light}
+      bold={account.title.bold}
+      class="text-[clamp(34px,4vw,48px)] leading-[1.08]"
+    />
+  </div>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-5">
+    <ListPanel title={privacy.title} points={privacy.points} accent />
+    <ListPanel title={trial.title} points={trial.points} />
+  </div>
+</Section>

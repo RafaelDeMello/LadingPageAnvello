@@ -50,7 +50,7 @@ import { nav, APP_URL, APP_SIGNUP_URL, PRODUCT, hero, labels } from '../content/
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} class="rounded-full px-3.5 py-2.5 text-[15px] text-ink-2 hover:bg-white/70 hover:text-ink">
+            <a href={item.href} class="rounded-full px-2 py-2.5 text-sm whitespace-nowrap text-ink-2 hover:bg-white/70 hover:text-ink min-[1200px]:px-3.5 min-[1200px]:text-[15px]">
               {item.label}
             </a>
           </li>

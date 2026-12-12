@@ -4,13 +4,25 @@ interface Props {
   variant?: 'accent' | 'glass' | 'disabled';
   size?: 'md' | 'lg' | 'xl';
   class?: string;
+  /** Abre em nova aba (links para fora do site). */
+  external?: boolean;
+  /** Permite quebrar o texto em telas estreitas (rótulos longos). */
+  wrap?: boolean;
 }
-const { href, variant = 'accent', size = 'md', class: className = '' } = Astro.props;
+const {
+  href,
+  variant = 'accent',
+  size = 'md',
+  class: className = '',
+  external = false,
+  wrap = false,
+} = Astro.props;
+const wrapping = wrap && 'max-sm:h-auto max-sm:min-h-14 max-sm:py-3 max-sm:text-center max-sm:whitespace-normal';
 
 const base =
   'inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition';
 const sizes = {
-  md: 'h-[46px] px-[22px] text-[15px] max-sm:px-[18px]',
+  md: 'h-[46px] px-[22px] text-[15px] max-sm:px-[18px] max-[400px]:h-[42px] max-[400px]:px-3 max-[400px]:text-sm',
   lg: 'h-14 px-[30px] text-[17px]',
   xl: 'h-[58px] px-[34px] text-[17px]',
 }[size];
@@ -30,7 +42,12 @@ const variants = {
       <slot />
     </button>
   ) : (
-    <a href={href} class:list={[base, sizes, variants, className]}>
+    <a
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      class:list={[base, sizes, variants, wrapping, className]}
+    >
       <slot />
     </a>
   )

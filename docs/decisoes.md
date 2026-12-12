@@ -23,6 +23,16 @@ Fonte: pacote "Landing ReceitasAI — nova identidade" (Claude Design). Mockup d
 - **Cálculo de dose:** demo interativa 100% no navegador, com medicamento fictício ("Medicamento exemplo"). Sem rede, sem storage. Resultado inicial renderizado no servidor.
 - **Botões:** "Entrar" → `https://app.anvello.com.br/entrar`; "Começar" (header, hero e CTA final) → `https://app.anvello.com.br/cadastro`. O cadastro do app é aprovado manualmente, então o hero e o CTA final avisam: "Cadastro para médicos. O acesso é liberado após aprovação." (textos em `site.ts`).
 
+## Texto de 2026-12-12
+Base: `receitasai-landing-page.md` (do dono), conferido no código do app.
+
+- **Ordem:** hero, como funciona, modelos e Prontos, cálculo de dose, Feed e busca, plantão, privacidade e conta, planos, FAQ, contato, CTA.
+- **Teste de 15 dias** anunciado no botão do hero e do CTA final (o header mantém só "Começar"). Sem a palavra "grátis" e sem preços (o plano de R$ 20 fica fora até haver definição).
+- **Sem "exportar":** o app não exporta; o cartão virou "Copie e cole no seu prontuário".
+- **IA:** sem cartão no plantão; só o FAQ diz que está em desenvolvimento e não faz parte do app.
+- **Feed** existe no app, então voltou às telas do hero; assistente de IA segue fora.
+- **Contato:** WhatsApp do dono, (55) 99647-1089, público na seção `#contato` e no rodapé; a política de privacidade menciona o link.
+
 ## Técnicas
 - **CSP estrita:** `inlineStylesheets: 'never'` e `assetsInlineLimit: 0`; nada de `style=""`, `<style>` ou script inline no HTML. Ajustes de estilo por script usam CSSOM (`el.style`), que a CSP permite.
 - **URLs:** `build.format: 'file'` (`/privacidade` → `privacidade.html`, resolvido no nginx com `try_files`).

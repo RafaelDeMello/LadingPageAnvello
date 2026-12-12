@@ -18,7 +18,7 @@ const { product = false, dark = false, class: className = '' } = Astro.props;
   <span
     class:list={[
       'flex items-center font-bold tracking-[.08em]',
-      dark ? 'text-lg text-white' : 'text-[22px] text-ink',
+      dark ? 'text-lg text-white' : 'text-[22px] text-ink max-[400px]:text-lg',
     ]}
     aria-hidden="true"
   >
