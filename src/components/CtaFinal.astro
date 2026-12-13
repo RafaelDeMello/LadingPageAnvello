@@ -6,7 +6,7 @@ import { cta, APP_SIGNUP_URL } from '../content/site';
 
 <div class="px-[var(--gutter)] pb-[110px]">
   <section
-    class="relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] border border-white/95 shadow-[0_24px_60px_rgb(47_107_90/0.14)]"
+    class="relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] border border-brand/20 shadow-[0_24px_60px_rgb(47_107_90/0.2)]"
     aria-labelledby="cta-titulo"
   >
     <img
@@ -17,11 +17,11 @@ import { cta, APP_SIGNUP_URL } from '../content/site';
       loading="lazy"
       decoding="async"
       aria-hidden="true"
-      class="absolute inset-0 size-full object-cover object-[50%_70%]"
+      class="absolute inset-0 size-full object-cover object-[50%_90%]"
     />
     <div
       aria-hidden="true"
-      class="absolute inset-0 bg-[linear-gradient(90deg,rgb(240_246_243/0.92)_0%,rgb(246_232_222/0.8)_55%,rgb(236_200_178/0.6)_100%)] [-webkit-backdrop-filter:blur(4px)] backdrop-blur-sm"
+      class="absolute inset-0 bg-[linear-gradient(90deg,rgb(222_238_230/0.86)_0%,rgb(185_214_200/0.5)_45%,rgb(47_107_90/0.16)_100%)]"
     >
     </div>
     <div aria-hidden="true" class="absolute top-0 left-14 h-1 w-[72px] rounded-b-full bg-accent"></div>
@@ -34,7 +34,7 @@ import { cta, APP_SIGNUP_URL } from '../content/site';
       />
       <div class="flex flex-col items-start gap-2.5 sm:items-end">
         <Button href={APP_SIGNUP_URL} size="xl" wrap>{cta.button}</Button>
-        <p class="text-sm font-medium text-ink">{cta.approval}</p>
+        <p class="rounded-2xl bg-white/85 px-3 py-1.5 text-sm font-medium text-ink">{cta.approval}</p>
       </div>
     </div>
   </section>

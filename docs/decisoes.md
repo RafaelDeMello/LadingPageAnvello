@@ -42,6 +42,9 @@ Três cards: teste gratuito de 15 dias (explica a contagem), Básico R$ 19,90/m�
 ## Política de Privacidade
 `/privacidade` publicada em 2026-12-12 com texto aprovado pelo dono, cobrindo site e app: Anvello (Santa Rosa/RS, sem CNPJ/CPF por ora), contato só por WhatsApp, hospedagem Hostinger, exclusão após 90 dias sem assinatura ativa. **O app não apaga automaticamente**: a exclusão é manual até existir a rotina. Falta revisão de advogado.
 
+## Mais verde (pedido do dono, 2026-12-12)
+Fundo `#E8F0EB` (o do app), manchas antes pêssego agora menta (`--color-accent-soft` `#CFE3D6`), cartões de destaque com tom verde, seção escura e rodapé esverdeados (`#17241F`/`#0F1915`). Terracota segue em botões, números e pontos.
+
 ## Técnicas
 - **CSP estrita:** `inlineStylesheets: 'never'` e `assetsInlineLimit: 0`; nada de `style=""`, `<style>` ou script inline no HTML. Ajustes de estilo por script usam CSSOM (`el.style`), que a CSP permite.
 - **URLs:** `build.format: 'file'` (`/privacidade` → `privacidade.html`, resolvido no nginx com `try_files`).

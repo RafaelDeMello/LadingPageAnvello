@@ -8,19 +8,19 @@
 
 /* Nova identidade (Claude Design): vidro fosco, pílulas e destaque terracota. */
 @theme {
-  --color-bg: #edf2ef;
+  --color-bg: #e8f0eb;
   --color-ink: #1f2a26;
   --color-ink-2: #34463f;
   --color-brand: #2f6b5a;
   --color-brand-dark: #1f4a3e;
   --color-accent: #c2571a;
   --color-accent-dark: #9f4715;
-  --color-accent-soft: #eed0bf;
+  --color-accent-soft: #cfe3d6;
   --color-accent-on-dark: #dda381;
   --color-mint: #b9d6c8;
   --color-mint-2: #9fcdb9;
-  --color-night: #1c1d1f;
-  --color-footer: #141516;
+  --color-night: #17241f;
+  --color-footer: #0f1915;
   --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -55,7 +55,7 @@
       inset 0 -24px 40px rgb(255 255 255 / 0.16);
   }
   .glass-accent {
-    background: linear-gradient(145deg, rgb(255 255 255 / 0.6), color-mix(in srgb, var(--color-accent) 10%, transparent));
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.6), color-mix(in srgb, var(--color-brand) 12%, transparent));
   }
   /* reflexo diagonal de vidro nos painéis grandes */
   .pane { position: relative; overflow: hidden; isolation: isolate; }
