@@ -4,11 +4,11 @@ import Button from './Button.astro';
 import { nav, APP_URL, APP_SIGNUP_URL, PRODUCT, hero, labels } from '../content/site';
 ---
 
-<!-- Mobile: hambúrguer | logo (centro) | Começar. Desktop (1000px+): logo | links | Começar. -->
+<!-- Mobile: hambúrguer | logo (centro) | Começar. Desktop (1200px+): logo | links | Começar. -->
 <header
-  class="nav-glass fixed inset-x-[var(--gutter)] top-3 z-30 mx-auto grid max-w-[1280px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 rounded-full px-2.5 py-2 min-[1000px]:grid-cols-[auto_1fr_auto] min-[1000px]:py-2.5 min-[1000px]:pr-2.5 min-[1000px]:pl-[26px]"
+  class="nav-glass fixed inset-x-[var(--gutter)] top-3 z-30 mx-auto grid max-w-[1280px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 rounded-full px-2.5 py-2 min-[1200px]:grid-cols-[auto_1fr_auto] min-[1200px]:py-2.5 min-[1200px]:pr-2.5 min-[1200px]:pl-[26px]"
 >
-  <details class="group relative justify-self-start min-[1000px]:hidden" data-menu>
+  <details class="group relative justify-self-start min-[1200px]:hidden" data-menu>
     <summary
       class="flex size-[46px] cursor-pointer list-none items-center justify-center rounded-full text-ink marker:hidden hover:bg-white/70"
       aria-label={labels.menu}
@@ -20,7 +20,7 @@ import { nav, APP_URL, APP_SIGNUP_URL, PRODUCT, hero, labels } from '../content/
     </summary>
     <nav
       aria-label={labels.menu}
-      class="absolute top-[calc(100%+10px)] left-0 w-[230px] rounded-3xl border border-white bg-white/95 p-2 shadow-[0_18px_40px_rgb(47_107_90/0.18)]"
+      class="absolute top-[calc(100%+10px)] left-0 w-[230px] rounded-3xl border border-white bg-white p-2 shadow-[0_18px_40px_rgb(47_107_90/0.18)]"
     >
       <ul class="flex flex-col">
         {
@@ -41,16 +41,16 @@ import { nav, APP_URL, APP_SIGNUP_URL, PRODUCT, hero, labels } from '../content/
     </nav>
   </details>
 
-  <a href="/" class="justify-self-center rounded-lg min-[1000px]:justify-self-start" aria-label={`Anvello ${PRODUCT}, página inicial`}>
+  <a href="/" class="justify-self-center rounded-lg min-[1200px]:justify-self-start" aria-label={`Anvello ${PRODUCT}, página inicial`}>
     <Logo product />
   </a>
 
-  <nav aria-label="Principal" class="hidden items-center justify-end min-[1000px]:flex">
+  <nav aria-label="Principal" class="hidden items-center justify-end min-[1200px]:flex">
     <ul class="flex items-center">
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} class="rounded-full px-2 py-2.5 text-sm whitespace-nowrap text-ink-2 hover:bg-white/70 hover:text-ink min-[1200px]:px-3.5 min-[1200px]:text-[15px]">
+            <a href={item.href} class="rounded-full px-2 py-2.5 text-sm whitespace-nowrap text-ink-2 hover:bg-white/70 hover:text-ink min-[1360px]:px-2.5 min-[1360px]:text-[15px]">
               {item.label}
             </a>
           </li>

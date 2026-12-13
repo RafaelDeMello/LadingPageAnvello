@@ -11,7 +11,7 @@ Astro (estático) + Tailwind v4 · pnpm · Node 22 · nginx (não-root, porta **
 
 ## Regras
 - **Todo texto** fica em `src/content/site.ts`. Componentes só renderizam.
-- Sem preços e sem a palavra "grátis". O teste de **15 dias** (conta a partir do clique em começar) é anunciado. O que não existe no app aparece com selo "Em breve" (`Badge`) ou não aparece; conferir o app antes de prometer.
+- Preços só os definidos pelo dono: teste **gratuito de 15 dias** (conta a partir do clique em começar) e plano **Básico R$ 19,90/mês**. Planos com IA: "Em breve", sem preço. O que não existe no app aparece com selo "Em breve" (`Badge`) ou não aparece; conferir o app antes de prometer.
 - Contato público: WhatsApp em `WHATSAPP_URL` (seção `#contato`). Os botões de suporte do app são só para quem está logado.
 - Entrar → `https://app.anvello.com.br/entrar` (`APP_URL`); Começar → `https://app.anvello.com.br/cadastro` (`APP_SIGNUP_URL`), sempre com o aviso de que o acesso é liberado após aprovação.
 - Privacidade: sem analytics, sem cookies, sem coleta de dados, sem CDN externa (fontes em `public/fonts`).

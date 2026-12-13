@@ -1,28 +1,92 @@
 ---
 import Section from './Section.astro';
 import Eyebrow from './Eyebrow.astro';
+import Heading from './Heading.astro';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
 import Blob from './Blob.astro';
-import { plans, PRODUCT } from '../content/site';
+import { plans, labels } from '../content/site';
 ---
 
-<Section id="planos" class="pt-[110px] pb-[72px]" inner="flex flex-col gap-8">
+<Section id="planos" class="pt-[110px] pb-[72px]" inner="flex flex-col gap-11">
   <Fragment slot="blobs">
-    <Blob class="top-[60px] left-[20%] size-[480px] bg-accent-soft blur-[100px]" />
-    <Blob class="top-[220px] left-[34%] h-[220px] w-[300px] bg-mint-2 blur-[80px]" />
+    <Blob class="top-[60px] left-[10%] size-[420px] bg-accent-soft blur-[100px]" />
+    <Blob class="top-[240px] left-[40%] size-[380px] bg-mint-2 blur-[100px]" />
+    <Blob class="top-[200px] right-[6%] size-[340px] bg-accent-soft blur-[110px]" />
   </Fragment>
   <div class="flex flex-col gap-3.5">
     <Eyebrow>{plans.eyebrow}</Eyebrow>
-    <h2 class="text-[clamp(34px,4vw,48px)] leading-[1.08] font-semibold tracking-[-.015em]">{plans.title}</h2>
+    <Heading
+      light={plans.title.light}
+      bold={plans.title.bold}
+      class="text-[clamp(34px,4vw,48px)] leading-[1.08]"
+    />
   </div>
-  <div class="glass glass-accent pane flex max-w-[640px] flex-col gap-[18px] rounded-[30px] border-t-4 border-t-accent p-8">
-    <div class="flex items-center gap-3">
-      <h3 class="text-2xl font-semibold text-accent-dark">{PRODUCT}</h3>
-      <Badge />
-    </div>
-    <p class="text-base leading-[1.6] text-ink-2">{plans.text}</p>
-    <Button variant="disabled" class="self-start">{plans.button} · em breve</Button>
-    <p class="text-[13px] text-ink-2">{plans.note}</p>
-  </div>
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-5">
+    {
+      plans.cards.map((card) => {
+        const List = card.ordered ? 'ol' : 'ul';
+        return (
+          <li
+            class:list={[
+              'glass pane flex flex-col gap-[18px] rounded-[30px] p-8 max-sm:p-6',
+              card.highlight && 'glass-accent border-t-4 border-t-accent',
+            ]}
+          >
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-2xl font-semibold text-accent-dark">{card.name}</h3>
+              {card.badge &&
+                (card.badge === labels.soon ? (
+                  <Badge />
+                ) : (
+                  <span class="rounded-full bg-accent/10 px-[11px] py-[3px] text-xs font-bold text-accent-dark">
+                    {card.badge}
+                  </span>
+                ))}
+            </div>
+            <p class="flex flex-wrap items-baseline gap-x-2">
+              <span class="text-[40px] leading-none font-semibold tracking-[-.02em]">{card.price}</span>
+              {card.unit && <span class="text-[15px] text-ink-2">{card.unit}</span>}
+            </p>
+            <p class="text-base leading-[1.55] text-ink-2">{card.text}</p>
+            <List class="flex flex-col gap-3 border-t border-brand/15 pt-[18px]">
+              {card.items.map((item, i) => (
+                <li class="flex items-start gap-3 text-[15px] leading-[1.55]">
+                  {card.ordered ? (
+                    <span
+                      class="flex size-6 flex-none items-center justify-center rounded-full bg-accent/10 text-[13px] font-bold text-accent-dark"
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
+                  ) : (
+                    <span class="mt-2 size-2 flex-none rounded-full bg-accent" aria-hidden="true" />
+                  )}
+                  <span>{item}</span>
+                </li>
+              ))}
+            </List>
+            {card.note && <p class="text-[13px] text-ink-2">{card.note}</p>}
+            <div class="mt-auto pt-2">
+              {card.href ? (
+                <Button
+                  href={card.href}
+                  variant={card.highlight ? 'accent' : 'glass'}
+                  size="lg"
+                  class="w-full"
+                  wrap
+                >
+                  {card.button}
+                </Button>
+              ) : (
+                <Button variant="disabled" class="w-full">
+                  {card.button}
+                </Button>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
 </Section>

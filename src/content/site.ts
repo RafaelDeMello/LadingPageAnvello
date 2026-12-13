@@ -16,10 +16,14 @@ export const meta = {
 export const disclaimer =
   'O ReceitasAI é uma ferramenta de organização de texto. A prescrição e a decisão clínica são sempre responsabilidade do médico.';
 
+// Mesma ordem das seções na página (src/pages/index.astro).
 export const nav = [
   { label: 'Como funciona', href: '/#como' },
+  { label: 'Modelos', href: '/#modelos' },
   { label: 'Cálculo de dose', href: '/#dose' },
-  { label: 'Recursos', href: '/#modelos' },
+  { label: 'Feed', href: '/#feed' },
+  { label: 'Plantão', href: '/#cuidado' },
+  { label: 'Privacidade', href: '/#conta' },
   { label: 'Planos', href: '/#planos' },
   { label: 'Dúvidas', href: '/#faq' },
   { label: 'Contato', href: '/#contato' },
@@ -36,7 +40,6 @@ export const hero = {
   secondary: 'Ver como funciona',
   note: 'Sem integração com o hospital e sem instalar nada.',
   approval: 'Cadastro para médicos. O acesso é liberado após aprovação da equipe.',
-  mockupNote: 'Layout ilustrativo. Interface final em definição.',
 };
 
 export const steps = {
@@ -180,10 +183,56 @@ export const account = {
 
 export const plans = {
   eyebrow: 'Planos',
-  title: 'Planos em breve',
-  text: 'Ainda estamos definindo os planos do ReceitasAI. Quando estiverem prontos, você os verá aqui, sem letra miúda.',
-  button: 'Avisar quando houver novidade',
-  note: 'Em breve. Ainda não coletamos nenhum dado nesta página.',
+  title: { light: 'Comece de graça.', bold: 'Continue se fizer sentido.' },
+  cards: [
+    {
+      name: 'Teste gratuito',
+      badge: '15 dias',
+      price: 'R$ 0',
+      unit: 'por 15 dias',
+      text: 'Use a plataforma por 15 dias, sem cartão de crédito. A contagem funciona assim:',
+      items: [
+        'Você cria a conta e a equipe aprova o cadastro.',
+        'Os 15 dias só começam quando você clica em começar o teste. A espera pela aprovação não conta.',
+        'Em Configurações você vê quantos dias faltam. Nos últimos 7, aparece um aviso.',
+        'Para continuar depois, é só assinar o plano Básico.',
+      ],
+      ordered: true,
+      button: 'Começar teste gratuito',
+      href: APP_SIGNUP_URL,
+    },
+    {
+      name: 'Básico',
+      price: 'R$ 19,90',
+      unit: 'por mês',
+      text: 'Tudo o que a plataforma tem hoje:',
+      items: [
+        'Tenha acesso aos modelos de receita do app.',
+        'Acesso a todos os cálculos do app.',
+        'Pode criar até 100 modelos personalizáveis.',
+        'Pode criar até 50 cálculos personalizáveis.',
+        'Feed: veja, publique e adicione modelos de outros médicos.',
+        'Busca e atalhos de teclado, no computador e no celular.',
+      ],
+      button: 'Assinar',
+      href: APP_SIGNUP_URL,
+      highlight: true,
+    },
+    {
+      name: 'Planos com IA',
+      badge: 'Em breve',
+      price: 'Em breve',
+      unit: '',
+      text: 'Os próximos planos vão trazer inteligência artificial para dentro da plataforma:',
+      items: [
+        'Descrever o quadro e receber uma sugestão de modelo de receita.',
+        'Um segundo olhar nos seus modelos, apontando pontos de atenção.',
+        'A prescrição e a decisão clínica continuam sendo suas.',
+      ],
+      note: 'Recursos, valores e data ainda em definição.',
+      button: 'Em breve',
+    },
+  ],
 };
 
 export const faq = {
@@ -208,7 +257,7 @@ export const faq = {
     },
     {
       q: 'Quanto custa?',
-      a: 'O teste é de 15 dias. Os planos ainda estão em definição e serão anunciados aqui quando estiverem prontos. Para atualizar o plano, você fala com a equipe pelo WhatsApp.',
+      a: 'O teste é gratuito por 15 dias. Depois, o plano Básico custa R$ 19,90 por mês. Planos com IA estão a caminho.',
     },
     {
       q: 'Esqueci minha senha, como recupero?',

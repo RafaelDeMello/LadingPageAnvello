@@ -4,12 +4,13 @@
 Esta landing existe só para **validar o fluxo landing → login em `app.anvello.com.br` → acesso ao módulo de receitas**. Não é a versão final de marketing.
 
 ## Pronto
-Landing com a **nova identidade** (vidro fosco, foto do consultório, destaque terracota): hero com notebook + celular, como funciona, modelos e Prontos, cálculo de dose, Feed e busca, plantão, privacidade e conta, planos em breve, FAQ, contato, CTA, rodapé; header com hambúrguer no mobile; `/privacidade`, `/termos` (rascunhos com `[A PREENCHER]`), `/404`; Dockerfile + nginx (porta **8080**, healthcheck `/healthz`, não-root). Lint, check e build limpos. Conferido no navegador em 390px, 1100px, 1280px e 1440px, e dentro do container com a CSP real (sem erros no console).
+Landing com a **nova identidade** (vidro fosco, foto do consultório, destaque terracota): hero com notebook + celular, como funciona, modelos e Prontos, cálculo de dose, Feed e busca, plantão, privacidade e conta, planos em breve, FAQ, contato, CTA, rodapé; header com hambúrguer no mobile; `/privacidade`, `/termos`, `/404`; Dockerfile + nginx (porta **8080**, healthcheck `/healthz`, não-root). Lint, check e build limpos. Conferido no navegador em 390px, 1100px, 1280px e 1440px, e dentro do container com a CSP real (sem erros no console).
 
 ## Necessário para o MVP
 - Subir a imagem no Dokploy (chat de infra).
 - Confirmar que `https://app.anvello.com.br/entrar` leva ao login e que `/cadastro` abre o cadastro (fluxo com aprovação manual no app).
-- Preencher `[A PREENCHER]` e revisar juridicamente Privacidade/Termos **antes de divulgar o site ao público**.
+- Revisão de advogado dos Termos e da Política de Privacidade (publicados, sem CNPJ).
+- Cumprir a exclusão após 90 dias sem assinatura ativa (manual, ou criar a rotina no app).
 
 ## Pendências
 - Confirmar `WHATSAPP_SUPORTE` configurado em produção no app (sem ele os botões de acelerar aprovação e atualizar plano não aparecem, e a landing os menciona).

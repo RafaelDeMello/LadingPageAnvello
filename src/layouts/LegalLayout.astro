@@ -7,8 +7,10 @@ import Blob from '../components/Blob.astro';
 interface Props {
   title: string;
   description: string;
+  /** Mostra o aviso de rascunho (textos ainda com [A PREENCHER]). */
+  draft?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, draft = true } = Astro.props;
 ---
 
 <Layout title={`${title} | Anvello`} description={description}>
@@ -18,13 +20,13 @@ const { title, description } = Astro.props;
     <Blob class="top-20 right-[10%] size-[420px] bg-accent-soft blur-[110px]" />
     <main id="conteudo" class="relative px-[var(--gutter)] pt-[140px] pb-24">
       <article class="legal glass pane mx-auto flex max-w-[78ch] flex-col gap-5 rounded-[30px] p-[clamp(22px,4vw,48px)] text-base leading-[1.75] text-ink-2">
-        <p
+        {draft && <p
           class="rounded-2xl border border-[#e6c68c] bg-[#fbf3e1] px-4 py-3 text-sm text-[#5b4a1f]"
           role="note"
         >
           Rascunho para revisão jurídica. Os trechos marcados com [A PREENCHER] precisam ser
           completados antes da publicação definitiva.
-        </p>
+        </p>}
         <h1 class="text-[clamp(32px,4vw,48px)] leading-[1.1] font-semibold tracking-[-.015em] text-ink">{title}</h1>
         <slot />
       </article>

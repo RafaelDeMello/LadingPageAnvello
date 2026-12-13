@@ -9,7 +9,7 @@ Fonte: pacote "Landing ReceitasAI — nova identidade" (Claude Design). Mockup d
 - **Fontes:** só Barlow 300–700 (subset latin), de `/fonts`. Barlow Condensed, Jost e Barlow 800 foram removidas.
 - **Títulos:** primeira linha fina (300) e segunda em negrito (`Heading.astro`; o texto é montado em `light`/`bold`/`accent` em `site.ts`).
 - **Logo:** marca em "A" de traço (`M4 21 12 3l8 18`) + "NVELLO" + "ReceitasAI" (a partir de 1000px). Favicon com a mesma marca.
-- **Header:** pílula fixa (`position: fixed`) sobre o hero; mobile = hambúrguer à esquerda, logo ao centro e "Começar" à direita; 1000px+ = logo, links e botões.
+- **Header:** pílula fixa (`position: fixed`) sobre o hero; mobile = hambúrguer à esquerda, logo ao centro e "Começar" à direita; 1200px+ = logo, links e botões (9 links). Os links seguem a ordem das seções da página.
 - **Hero:** notebook em destaque e celular menor ao lado. O palco tem tamanho de desenho fixo e `src/scripts/stage-fit.ts` reduz a escala para caber na coluna (a caixa tem proporção fixa via CSS, sem salto de layout). Abaixo de 1000px só o celular, grande. O palco é `inert` (decorativo, sem foco).
 - **Telas dos mockups:** sem Feed, Admin nem assistente de IA (recursos que não existem); nome fictício "Dra. Ana".
 - **Foto:** `public/imagens/consultorio.jpg` (1904×826, gerada por IA pelo dono; uso aprovado para o topo do site e a imagem de compartilhamento). Pendência do dono, registrada no app: conferir os termos da ferramenta para uso comercial.
@@ -33,9 +33,18 @@ Base: `receitasai-landing-page.md` (do dono), conferido no código do app.
 - **Feed** existe no app, então voltou às telas do hero; assistente de IA segue fora.
 - **Contato:** WhatsApp do dono, (55) 99647-1089, público na seção `#contato` e no rodapé; a política de privacidade menciona o link.
 
+## Planos (decisão do dono, 2026-12-12)
+Três cards: teste gratuito de 15 dias (explica a contagem), Básico R$ 19,90/mês (o que existe hoje; limites do app: 100 modelos e 50 cálculos; botão "Assinar" leva ao cadastro; sem WhatsApp nos textos de assinatura) e Planos com IA ("Em breve", sem preço). Substitui "sem preços / sem grátis". O app hoje **não bloqueia** ninguém quando o teste vence (situação é informativa); a landing não promete bloqueio nem continuidade.
+
+## Termos de Uso
+`/termos` repete o texto dos Termos do app (`identity/core/termos.ts`, versão 2026-11-24), sem o aviso de rascunho, com o WhatsApp do dono no link de suporte. Ao mudar lá, mudar aqui. Falta revisão de advogado. 
+
+## Política de Privacidade
+`/privacidade` publicada em 2026-12-12 com texto aprovado pelo dono, cobrindo site e app: Anvello (Santa Rosa/RS, sem CNPJ/CPF por ora), contato só por WhatsApp, hospedagem Hostinger, exclusão após 90 dias sem assinatura ativa. **O app não apaga automaticamente**: a exclusão é manual até existir a rotina. Falta revisão de advogado.
+
 ## Técnicas
 - **CSP estrita:** `inlineStylesheets: 'never'` e `assetsInlineLimit: 0`; nada de `style=""`, `<style>` ou script inline no HTML. Ajustes de estilo por script usam CSSOM (`el.style`), que a CSP permite.
 - **URLs:** `build.format: 'file'` (`/privacidade` → `privacidade.html`, resolvido no nginx com `try_files`).
 - **TypeScript 6** (o `astro check` ainda não suporta TS 7).
 - **Sitemap/robots:** estáticos em `public/`.
-- **Âncoras sem hash:** `src/scripts/anchors.ts` (externo) intercepta links `/#secao` da própria página, rola com `scrollIntoView` (instantâneo com `prefers-reduced-motion`), move o foco para a seção e fecha o menu mobile. Sem `history.pushState`: o "voltar" sai do site. Vindo de outra página (ex.: `/privacidade`), o link navega normalmente e o hash aparece. Sem JS, os links funcionam como âncoras comuns.
+- **Âncoras sem hash:** `src/scripts/anchors.ts` (externo) intercepta links `/#secao` da própria página, alinha o **conteúdo** da seção 24px abaixo do menu fixo (instantâneo com `prefers-reduced-motion`; também ao chegar com `/#secao` de outra página), move o foco para a seção e fecha o menu mobile. Sem `history.pushState`: o "voltar" sai do site. Vindo de outra página (ex.: `/privacidade`), o link navega normalmente e o hash aparece. Sem JS, os links funcionam como âncoras comuns.
