@@ -114,6 +114,12 @@
 
   /* celular */
   .phone { position: absolute; left: 24px; top: 0; width: 252px; height: 546px; padding: 9px; border-radius: 44px; background: var(--ink); box-shadow: 0 30px 70px rgb(31 42 38 / 0.32), inset 0 0 0 2px #3a4842; }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone { animation: float 3.5s ease-in-out infinite alternate; }
+    .laptop, .laptop-neck, .laptop-foot { animation: float-soft 5s ease-in-out infinite alternate; }
+  }
+  @keyframes float { to { translate: 0 -22px; } }
+  @keyframes float-soft { to { translate: 0 -10px; } }
   .phone .screen { position: relative; width: 234px; height: 528px; border-radius: 36px; overflow: hidden; background: var(--bg); }
   .phone .island { position: absolute; top: 9px; left: 50%; width: 82px; height: 22px; margin-left: -41px; border-radius: 999px; background: var(--ink); z-index: 3; }
 

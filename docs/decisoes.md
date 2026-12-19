@@ -45,6 +45,12 @@ Três cards: teste gratuito de 15 dias (explica a contagem), Básico R$ 19,90/m�
 ## Mais verde (pedido do dono, 2026-12-12)
 Fundo `#E8F0EB` (o do app), manchas antes pêssego agora menta (`--color-accent-soft` `#CFE3D6`), cartões de destaque com tom verde, seção escura e rodapé esverdeados (`#17241F`/`#0F1915`). Terracota segue em botões, números e pontos.
 
+## Alinhamento ao app (2026-12-19)
+Decisão do dono: seguir o código do app. Teste de 5 dias sem cartão, bloqueio ao fim, R$ 24,90/mês (cartão pelo Asaas ou Pix), sem aprovação manual (confirmar e-mail), cadastro com UF e cidade (CRM opcional), recuperação de senha por e-mail. Termos repetem o texto novo do app; a Privacidade cita Asaas e Resend. Substitui o que este arquivo dizia sobre 15 dias, R$ 19,90 e aprovação. **No momento da mudança, parte disso ainda aguardava deploy no app.** A exclusão após 90 dias (política do dono) não existe no código.
+
+## Movimento (inspirado na iAble, 2026-12-19)
+Entrada ao carregar no hero e no menu, entrada em sequência ao rolar, manchas e celular flutuando, cartões e botões sobem no hover. CSS + IntersectionObserver, sem biblioteca; desligado com "reduzir movimento". Reforçado a pedido do dono: entradas laterais e com zoom, paralaxe da foto na rolagem e do notebook com o mouse, barra de progresso, brilho nos botões e ponto pulsando nos rótulos.
+
 ## Técnicas
 - **CSP estrita:** `inlineStylesheets: 'never'` e `assetsInlineLimit: 0`; nada de `style=""`, `<style>` ou script inline no HTML. Ajustes de estilo por script usam CSSOM (`el.style`), que a CSP permite.
 - **URLs:** `build.format: 'file'` (`/privacidade` → `privacidade.html`, resolvido no nginx com `try_files`).

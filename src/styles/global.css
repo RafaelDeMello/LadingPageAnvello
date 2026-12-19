@@ -88,3 +88,51 @@
   }
 }
 
+
+/* Movimento (inspirado na iAble): só para quem não pediu menos movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  /* entrada ao carregar (hero e menu) */
+  .enter { animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .enter-2 { animation-delay: 0.12s; }
+  .enter-3 { animation-delay: 0.24s; }
+  .enter-4 { animation-delay: 0.36s; }
+  .enter-5 { animation-delay: 0.48s; }
+  .enter-side { animation-name: enter-side; animation-delay: 0.3s; }
+  .drop { animation: drop 0.6s ease-out backwards; }
+
+  /* entrada ao rolar (src/scripts/motion.ts) */
+  [data-reveal] { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.3s ease; }
+  [data-reveal=''] { opacity: 0; transform: translateY(56px) scale(0.96); }
+  [data-reveal=''][data-dir='left'] { transform: translateX(-72px); }
+  [data-reveal=''][data-dir='right'] { transform: translateX(72px); }
+  [data-reveal=''][data-dir='zoom'] { transform: translateY(40px) scale(0.86) rotate(-1.5deg); }
+
+  /* manchas de cor flutuando devagar */
+  .drift { animation: drift 8s ease-in-out infinite alternate; }
+
+  /* transição do notebook que segue o ponteiro */
+  [data-stage-fit] { transition: translate 0.35s ease-out; }
+
+  /* brilho que passa de tempos em tempos nos botões principais */
+  .shine { position: relative; overflow: hidden; }
+  .shine::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform: translateX(-140%) skewX(-18deg); animation: shine 4.5s ease-in-out 1.5s infinite; }
+
+  /* ponto do rótulo pulsando */
+  .pulse-dot::before { animation: pulse 2s ease-out infinite; }
+
+  /* cartões sobem de leve sob o mouse */
+  @media (hover: hover) {
+    .pane, .glass-dark { transition: translate 0.3s ease; }
+    .pane:hover, .glass-dark:hover { translate: 0 -5px; }
+    .pane[data-reveal], .glass-dark[data-reveal] { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.3s ease; }
+  }
+}
+
+@keyframes enter { from { opacity: 0; transform: translateY(48px); } }
+@keyframes enter-side { from { opacity: 0; transform: translateX(110px) scale(0.94); } }
+@keyframes drop { from { opacity: 0; translate: 0 -18px; } }
+@keyframes drift { from { translate: 0 0; scale: 1; } to { translate: 90px -80px; scale: 1.18; } }
+@keyframes shine { 0% { transform: translateX(-140%) skewX(-18deg); } 35%, 100% { transform: translateX(360%) skewX(-18deg); } }
+@keyframes pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent); } to { box-shadow: 0 0 0 9px transparent; } }

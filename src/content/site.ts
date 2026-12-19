@@ -36,10 +36,10 @@ export const hero = {
   text: 'Guarde seus modelos por quadro clínico, calcule a dose pelo peso e copie para o prontuário do hospital em um clique. Funciona em qualquer sistema, porque é só copiar e colar.',
   /** Botão curto do header; o do hero e o do fim anunciam o teste. */
   primary: 'Começar',
-  primaryLong: 'Começar — teste de 15 dias',
+  primaryLong: 'Começar — teste de 5 dias',
   secondary: 'Ver como funciona',
   note: 'Sem integração com o hospital e sem instalar nada.',
-  approval: 'Cadastro para médicos. O acesso é liberado após aprovação da equipe.',
+  approval: 'Cadastro para médicos. Confirme o e-mail para entrar.',
 };
 
 export const steps = {
@@ -159,7 +159,7 @@ export const care = {
 };
 
 export const account = {
-  eyebrow: 'Privacidade e conta',
+  eyebrow: 'Privacidade',
   title: { light: 'Seus dados ficam seus.', bold: 'O do paciente, fora.' },
   privacy: {
     title: 'Privacidade e segurança',
@@ -167,16 +167,6 @@ export const account = {
       'Nenhum dado de paciente é salvo. Peso e idade são usados só na tela, na hora do cálculo.',
       'A sessão expira após 2 horas sem uso e ao fechar o navegador.',
       'Modelos são textos genéricos por quadro clínico. Nome, idade e outros dados do paciente ficam só no sistema do hospital.',
-    ],
-  },
-  trial: {
-    title: 'Conta e teste',
-    points: [
-      'Cadastro com aprovação da equipe, com tela de acompanhamento e botão para acelerar pelo WhatsApp.',
-      'Teste de 15 dias, que começa quando você clica em começar.',
-      'Perfil com foto, nome, celular e troca de senha.',
-      'Situação do plano e botão para atualizar o plano pelo WhatsApp.',
-      'Novidades do sistema e Termos de Uso.',
     ],
   },
 };
@@ -187,15 +177,15 @@ export const plans = {
   cards: [
     {
       name: 'Teste gratuito',
-      badge: '15 dias',
+      badge: '5 dias',
       price: 'R$ 0',
-      unit: 'por 15 dias',
-      text: 'Use a plataforma por 15 dias, sem cartão de crédito. A contagem funciona assim:',
+      unit: 'por 5 dias',
+      text: 'Use a plataforma por 5 dias, sem informar cartão. A contagem funciona assim:',
       items: [
-        'Você cria a conta e a equipe aprova o cadastro.',
-        'Os 15 dias só começam quando você clica em começar o teste. A espera pela aprovação não conta.',
-        'Em Configurações você vê quantos dias faltam. Nos últimos 7, aparece um aviso.',
-        'Para continuar depois, é só assinar o plano Básico.',
+        'Você cria a conta e confirma o e-mail.',
+        'Os 5 dias começam quando você clica em começar o teste.',
+        'O Início mostra quantos dias restam.',
+        'Quando os 5 dias acabam, o app fica bloqueado até você assinar. Seus modelos e cálculos continuam salvos.',
       ],
       ordered: true,
       button: 'Começar teste gratuito',
@@ -203,7 +193,7 @@ export const plans = {
     },
     {
       name: 'Básico',
-      price: 'R$ 19,90',
+      price: 'R$ 24,90',
       unit: 'por mês',
       text: 'Tudo o que a plataforma tem hoje:',
       items: [
@@ -213,6 +203,7 @@ export const plans = {
         'Pode criar até 50 cálculos personalizáveis.',
         'Feed: veja, publique e adicione modelos de outros médicos.',
         'Busca e atalhos de teclado, no computador e no celular.',
+        'Cartão ou Pix, sem fidelidade.',
       ],
       button: 'Assinar',
       href: APP_SIGNUP_URL,
@@ -252,16 +243,20 @@ export const faq = {
       a: 'Não. O peso é usado só no seu navegador, na hora do cálculo, e nenhum dado de paciente é armazenado.',
     },
     {
-      q: 'A IA prescreve por mim?',
-      a: 'Não. A prescrição e a decisão clínica são sempre suas. Um segundo olhar da IA está em desenvolvimento, mas não faz parte do app hoje.',
-    },
-    {
       q: 'Quanto custa?',
-      a: 'O teste é gratuito por 15 dias. Depois, o plano Básico custa R$ 19,90 por mês. Planos com IA estão a caminho.',
+      a: 'O teste é gratuito por 5 dias, sem informar cartão. Depois, o plano Básico custa R$ 24,90 por mês, no cartão ou por Pix, sem fidelidade. Planos com IA estão a caminho.',
     },
     {
       q: 'Esqueci minha senha, como recupero?',
-      a: 'Hoje a equipe redefine a senha para você. Fale com a gente pelo WhatsApp, na seção “Entre em contato”.',
+      a: 'Na tela de entrar, use “Esqueci minha senha” e siga o link enviado ao seu e-mail.',
+    },
+    {
+      q: 'O que acontece quando o teste acaba?',
+      a: 'O app fica bloqueado até você assinar. Seus modelos e cálculos continuam salvos.',
+    },
+    {
+      q: 'Posso cancelar a assinatura?',
+      a: 'Sim. No cartão, cancele quando quiser em Configurações: o acesso continua até o fim do período pago e nenhuma nova cobrança é feita.',
     },
   ],
 };
@@ -276,8 +271,8 @@ export const contact = {
 
 export const cta = {
   title: { light: 'Seu próximo modelo', accent: 'leva dois minutos.' },
-  button: 'Começar — teste de 15 dias',
-  approval: 'Cadastro para médicos. O acesso é liberado após aprovação.',
+  button: 'Começar — teste de 5 dias',
+  approval: 'Cadastro para médicos. Confirme o e-mail para entrar.',
 };
 
 export const labels = {

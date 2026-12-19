@@ -11,9 +11,9 @@ Astro (estático) + Tailwind v4 · pnpm · Node 22 · nginx (não-root, porta **
 
 ## Regras
 - **Todo texto** fica em `src/content/site.ts`. Componentes só renderizam.
-- Preços só os definidos pelo dono: teste **gratuito de 15 dias** (conta a partir do clique em começar) e plano **Básico R$ 19,90/mês**. Planos com IA: "Em breve", sem preço. O que não existe no app aparece com selo "Em breve" (`Badge`) ou não aparece; conferir o app antes de prometer.
+- **A landing segue o código do app** (`ProjectsReceitasAi`; decisão do dono). Hoje: teste **gratuito de 5 dias** sem informar cartão, bloqueio depois até assinar, plano **R$ 24,90/mês** (cartão ou Pix), sem aprovação manual (confirmar o e-mail libera). Planos com IA: "Em breve", sem preço. O que não existe no app aparece com selo "Em breve" (`Badge`) ou não aparece; conferir o app antes de prometer.
 - Contato público: WhatsApp em `WHATSAPP_URL` (seção `#contato`). Os botões de suporte do app são só para quem está logado.
-- Entrar → `https://app.anvello.com.br/entrar` (`APP_URL`); Começar → `https://app.anvello.com.br/cadastro` (`APP_SIGNUP_URL`), sempre com o aviso de que o acesso é liberado após aprovação.
+- Entrar → `https://app.anvello.com.br/entrar` (`APP_URL`); Começar → `https://app.anvello.com.br/cadastro` (`APP_SIGNUP_URL`), com o aviso de que é preciso confirmar o e-mail.
 - Privacidade: sem analytics, sem cookies, sem coleta de dados, sem CDN externa (fontes em `public/fonts`).
   Perguntar antes de coletar qualquer dado ou medir acessos.
 - CSP estrita (`script-src 'self'; style-src 'self'`): **não usar `style=""`, `<style>` ou scripts inline**; use classes Tailwind.
@@ -22,6 +22,7 @@ Astro (estático) + Tailwind v4 · pnpm · Node 22 · nginx (não-root, porta **
 - Não commitar sem pedido; entregar mensagem em Conventional Commits.
 
 ## Visual
+Movimento: `src/scripts/motion.ts` + bloco "Movimento" em `global.css`; tudo dentro de `prefers-reduced-motion: no-preference` e visível sem JS.
 Identidade atual: vidro fosco + destaque terracota (tokens em `src/styles/global.css`, `@theme`). Só Barlow. Efeitos de vidro via `.glass`/`.pane`/`.glass-dark`; manchas de cor via `Blob`. Mudanças de estilo por script só via CSSOM (`el.style`).
 
 Decisões e estado: `docs/decisoes.md`, `docs/estado.md`. Referências visuais: `docs/mockups/nova-identidade/` (atual) e `docs/referencia/landing/` (anterior, histórico).
