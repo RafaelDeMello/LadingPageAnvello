@@ -1,79 +1,13 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { labels, WHATSAPP_URL } from '../content/site';
+import LegalText from '../components/LegalText.astro';
+import { privacidade } from '../content/legal';
 ---
 
 <LegalLayout
-  title="Política de Privacidade"
+  title={privacidade.titulo}
   description="Política de Privacidade do ReceitasAI, produto da Anvello."
   draft={false}
 >
-  <p>Versão de 19/12/2026</p>
-
-  <h2>1. Quem somos</h2>
-  <p>
-    O ReceitasAI é um produto da Anvello, de Santa Rosa/RS. Contato:
-    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-      >WhatsApp (55) 99647-1089<span class="sr-only"> {labels.newTab}</span></a
-    >.
-  </p>
-
-  <h2>2. No site (anvello.com.br)</h2>
-  <p>
-    Não pedimos cadastro nem usamos cookies de rastreamento ou ferramentas de análise. O servidor
-    pode registrar dados técnicos de acesso, como endereço IP e data, por segurança. Se você falar
-    conosco pelo WhatsApp, usamos o que enviar para responder.
-  </p>
-
-  <h2>3. No aplicativo (app.anvello.com.br)</h2>
-  <ul>
-    <li>
-      Dados da conta: nome, sobrenome, e-mail, celular, UF, cidade, senha (nunca guardada em texto
-      aberto) e, se você informar, CRM e foto.
-    </li>
-    <li>O que você cria: modelos de receita e cálculos.</li>
-    <li>Uso: datas de acesso, vencimento do teste, contagem de uso dos modelos e aceite dos Termos.</li>
-    <li>
-      Assinatura: situação, próxima cobrança e histórico de pagamentos. No cartão, o pagamento é
-      feito em página do Asaas, e não guardamos os dados do cartão.
-    </li>
-    <li>E-mail: enviamos a confirmação do cadastro e a recuperação de senha.</li>
-    <li>Feed: ao publicar, seu nome e sua foto aparecem para outros médicos.</li>
-  </ul>
-
-  <h2>4. Dados de pacientes</h2>
-  <p>
-    É proibido inserir dados de pacientes. Peso e idade são usados só na tela, na hora do cálculo, e
-    não são guardados.
-  </p>
-
-  <h2>5. Para que usamos</h2>
-  <p>
-    Para criar e manter a conta, dar suporte, renovar o acesso e proteger o serviço. O IP é usado
-    temporariamente para limitar tentativas de acesso e não é gravado no banco do app.
-  </p>
-
-  <h2>6. Cookies</h2>
-  <p>O app usa apenas os necessários para manter você conectado.</p>
-
-  <h2>7. Compartilhamento</h2>
-  <p>
-    Não vendemos seus dados. A hospedagem é feita pela Hostinger, os e-mails são enviados pelo
-    Resend e os pagamentos no cartão são processados pelo Asaas.
-  </p>
-
-  <h2>8. Por quanto tempo guardamos</h2>
-  <p>
-    Os dados são excluídos após 90 dias sem assinatura ativa. Você também pode pedir a exclusão
-    antes, pelo contato acima.
-  </p>
-
-  <h2>9. Seus direitos (LGPD)</h2>
-  <p>
-    Você pode pedir confirmação, acesso, correção, portabilidade e exclusão dos seus dados pelo
-    contato acima.
-  </p>
-
-  <h2>10. Alterações</h2>
-  <p>Podemos atualizar esta política. A data no topo mostra a versão vigente.</p>
+  <LegalText texto={privacidade} outra={{ href: '/termos', nome: 'Termos de Uso' }} />
 </LegalLayout>

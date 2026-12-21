@@ -13,6 +13,7 @@ Landing com a **nova identidade** (vidro fosco, foto do consultório, destaque t
 - Cumprir a exclusão após 90 dias sem assinatura ativa (manual, ou criar a rotina no app).
 
 ## Pendências
+- App com preços e textos legais novos ainda **sem push/deploy** (2026-12-21): publicar a landing só depois.
 - **Publicar a landing só com o deploy do app** (teste de 5 dias, fim da aprovação, cartão e bloqueio aguardavam deploy em 2026-12-19); conferir `ASAAS_*` e `WHATSAPP_SUPORTE` em produção.
 - Confirmar `WHATSAPP_SUPORTE` configurado em produção no app (sem ele os botões de acelerar aprovação e atualizar plano não aparecem, e a landing os menciona).
 - Slogan: parecido com o de um concorrente (MedPres); alternativa sugerida: "Sua receita pronta em segundos, no plantão."

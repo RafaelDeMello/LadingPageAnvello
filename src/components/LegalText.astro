@@ -1,0 +1,30 @@
+---
+// Texto legal (termos ou privacidade) como o app o mostra, com o contato ao final.
+import type { TextoLegal } from '../content/legal';
+import { labels, WHATSAPP_URL } from '../content/site';
+
+interface Props {
+  texto: TextoLegal;
+  outra: { href: string; nome: string };
+}
+const { texto, outra } = Astro.props;
+const versao = texto.versao.split('-').reverse().join('/');
+---
+
+<p>Versão de {versao}</p>
+{
+  texto.secoes.map((secao) => (
+    <>
+      <h2>{secao.titulo}</h2>
+      {secao.paragrafos.map((p) => (
+        <p>{p}</p>
+      ))}
+    </>
+  ))
+}
+<p>
+  Dúvidas? Fale pelo <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+    >canal de suporte (WhatsApp)<span class="sr-only"> {labels.newTab}</span></a
+  >.
+</p>
+<p>Veja também {outra.nome.startsWith('Termos') ? 'os' : 'a'} <a href={outra.href}>{outra.nome}</a>.</p>

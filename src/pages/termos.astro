@@ -1,59 +1,13 @@
 ---
-// Mesmo texto dos Termos do app (identity/core/termos.ts). Mudou lá, mudar aqui também.
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { labels, WHATSAPP_URL } from '../content/site';
+import LegalText from '../components/LegalText.astro';
+import { termos } from '../content/legal';
 ---
 
 <LegalLayout
-  title="Termos de Uso do ReceitasAI"
+  title={termos.titulo}
   description="Termos de uso do site da Anvello e do ReceitasAI."
   draft={false}
 >
-  <p>Versão de 24/11/2026</p>
-
-  <h2>1. O que é a plataforma</h2>
-  <p>
-    O ReceitasAI é uma ferramenta para organizar modelos de receita e calcular doses por peso. Ele
-    não é um serviço médico.
-  </p>
-
-  <h2>2. O que a plataforma não faz</h2>
-  <p>
-    A plataforma não dá diagnóstico, não indica tratamento e não substitui o julgamento clínico do
-    médico.
-  </p>
-
-  <h2>3. Responsabilidade do médico</h2>
-  <p>
-    As prescrições, as doses e o uso dos modelos e dos cálculos são de responsabilidade exclusiva do
-    médico, que deve conferir tudo antes de usar.
-  </p>
-
-  <h2>4. Dados de pacientes</h2>
-  <p>
-    É proibido inserir dados de pacientes na plataforma. O peso digitado para o cálculo é usado só na
-    tela e não é guardado.
-  </p>
-
-  <h2>5. Sua conta e seus dados</h2>
-  <p>
-    Usamos seu nome, e-mail, celular, UF e cidade para a conta, para o suporte e para a renovação do
-    teste. O CRM é opcional; se você informar, também o guardamos.
-  </p>
-  <p>
-    Seu e-mail, celular, CRM, UF e cidade não aparecem para outros médicos. Seu nome e sua foto só
-    aparecem se você publicar algo no feed.
-  </p>
-
-  <h2>6. Mudanças e contato</h2>
-  <p>
-    Podemos atualizar estes termos e avisaremos pelo próprio aplicativo. Para falar com a gente, use
-    o canal de suporte por WhatsApp.
-  </p>
-
-  <p>
-    Dúvidas? Fale pelo <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-      >canal de suporte (WhatsApp)<span class="sr-only"> {labels.newTab}</span></a
-    >.
-  </p>
+  <LegalText texto={termos} outra={{ href: '/privacidade', nome: 'Política de Privacidade' }} />
 </LegalLayout>

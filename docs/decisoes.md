@@ -51,6 +51,9 @@ Decisão do dono: seguir o código do app. Teste de 5 dias sem cartão, bloqueio
 ## Movimento (inspirado na iAble, 2026-12-19)
 Entrada ao carregar no hero e no menu, entrada em sequência ao rolar, manchas e celular flutuando, cartões e botões sobem no hover. CSS + IntersectionObserver, sem biblioteca; desligado com "reduzir movimento". Reforçado a pedido do dono: entradas laterais e com zoom, paralaxe da foto na rolagem e do notebook com o mouse, barra de progresso, brilho nos botões e ponto pulsando nos rótulos.
 
+## Preços e textos legais (2026-12-21)
+Segue o app: mensal R$ 14,99 e anual R$ 119,88 à vista (preços de lançamento). O card anual mostra "R$ 9,99 por mês" (119,88 ÷ 12). `/termos` e `/privacidade` são gerados do código do app (versão 2026-12-20) para `src/content/legal.ts`; a guarda de dados segue o app (enquanto a conta existir; exclusão em até 30 dias após o pedido), sem a regra dos 90 dias. A privacidade do app não tem o parágrafo sobre registros do servidor da landing. Publicar só depois do deploy do app.
+
 ## Técnicas
 - **CSP estrita:** `inlineStylesheets: 'never'` e `assetsInlineLimit: 0`; nada de `style=""`, `<style>` ou script inline no HTML. Ajustes de estilo por script usam CSSOM (`el.style`), que a CSP permite.
 - **URLs:** `build.format: 'file'` (`/privacidade` → `privacidade.html`, resolvido no nginx com `try_files`).

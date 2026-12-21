@@ -192,8 +192,8 @@ export const plans = {
       href: APP_SIGNUP_URL,
     },
     {
-      name: 'Básico',
-      price: 'R$ 24,90',
+      name: 'Mensal',
+      price: 'R$ 14,99',
       unit: 'por mês',
       text: 'Tudo o que a plataforma tem hoje:',
       items: [
@@ -204,6 +204,22 @@ export const plans = {
         'Feed: veja, publique e adicione modelos de outros médicos.',
         'Busca e atalhos de teclado, no computador e no celular.',
         'Cartão ou Pix, sem fidelidade.',
+        'Preço de lançamento.',
+      ],
+      button: 'Assinar',
+      href: APP_SIGNUP_URL,
+    },
+    {
+      name: 'Anual',
+      badge: '4 meses grátis',
+      price: 'R$ 9,99',
+      unit: 'por mês',
+      total: 'Total de R$ 119,88 por ano, em um pagamento.',
+      text: 'Os mesmos acessos do plano mensal:',
+      items: [
+        'Modelos, cálculos, modelos prontos e Feed.',
+        'Pago de uma vez, no cartão ou por Pix.',
+        'Preço de lançamento: o valor se mantém enquanto a assinatura seguir sem interrupção.',
       ],
       button: 'Assinar',
       href: APP_SIGNUP_URL,
@@ -244,7 +260,7 @@ export const faq = {
     },
     {
       q: 'Quanto custa?',
-      a: 'O teste é gratuito por 5 dias, sem informar cartão. Depois, o plano Básico custa R$ 24,90 por mês, no cartão ou por Pix, sem fidelidade. Planos com IA estão a caminho.',
+      a: 'O teste é gratuito por 5 dias, sem informar cartão. Depois, o plano mensal custa R$ 14,99 por mês, e o anual, R$ 119,88 por ano, em um pagamento. São preços de lançamento. Planos com IA estão a caminho.',
     },
     {
       q: 'Esqueci minha senha, como recupero?',
@@ -256,7 +272,7 @@ export const faq = {
     },
     {
       q: 'Posso cancelar a assinatura?',
-      a: 'Sim. No cartão, cancele quando quiser em Configurações: o acesso continua até o fim do período pago e nenhuma nova cobrança é feita.',
+      a: 'Sim, quando quiser, em Configurações, sem multa. O acesso continua até o fim do período já pago e não há nova cobrança. Em até 7 dias da contratação, você pode desistir e receber o valor de volta.',
     },
   ],
 };
